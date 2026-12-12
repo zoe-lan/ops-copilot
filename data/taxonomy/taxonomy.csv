@@ -1,0 +1,136 @@
+l1,l1_name,l2,l2_name,l3,l3_name,primary_intent,boundary,ai_answerable,risk,risk_tier,automation_level,team,team_name,snapshot_template,kb_ref,volume_band
+FS,Fund Setup & Static Data,FS1,Fund & Share Class Information,FS-01,Share class availability and ISIN lookup,QUERY,AI_KB,True,Low,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §1,M
+FS,Fund Setup & Static Data,FS1,Fund & Share Class Information,FS-02,Minimum initial and subsequent investment,QUERY,AI_KB,True,Low,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §2,H
+FS,Fund Setup & Static Data,FS1,Fund & Share Class Information,FS-03,Share class currency and hedged class explanation,EXPLAIN,AI_KB,True,Low,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §1,L
+FS,Fund Setup & Static Data,FS1,Fund & Share Class Information,FS-04,Dealing frequency and valuation point,QUERY,AI_KB,True,Low,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §4,L
+FS,Fund Setup & Static Data,FS1,Fund & Share Class Information,FS-05,Fees and charges by share class,QUERY,AI_KB,True,Medium,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §3,H
+FS,Fund Setup & Static Data,FS2,Dealing Calendar & Cut-off,FS-06,Dealing cut-off times by fund,QUERY,AI_KB,True,Medium,R0,A1,DEAL,Dealing Team,,KB-PR-01 §4,H
+FS,Fund Setup & Static Data,FS2,Dealing Calendar & Cut-off,FS-07,Non-dealing days and holiday calendar,QUERY,AI_KB,True,Low,R0,A1,DEAL,Dealing Team,,KB-SVC-01 §3,M
+FS,Fund Setup & Static Data,FS2,Dealing Calendar & Cut-off,FS-08,Cut-off for electronic platform orders,EXPLAIN,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-01 §4,L
+FS,Fund Setup & Static Data,FS3,Fund Lifecycle Events,FS-09,New fund or share class launch,EXPLAIN,AI_KB,True,Low,R0,A1,FSET,Fund Setup & Static Data Team,,KB-SVC-01 §5,L
+FS,Fund Setup & Static Data,FS3,Fund Lifecycle Events,FS-10,Fund merger or closure notice,EXPLAIN,AI_KB,True,Medium,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §8,L
+FS,Fund Setup & Static Data,FS3,Fund Lifecycle Events,FS-11,Soft-closed fund rules,EXPLAIN,AI_KB,True,Low,R0,A1,FSET,Fund Setup & Static Data Team,,KB-PR-01 §8,L
+FS,Fund Setup & Static Data,FS3,Fund Lifecycle Events,FS-12,Dealing suspension status of a fund,QUERY,AI_SNAPSHOT,True,High,R3,A3,FSET,Fund Setup & Static Data Team,FUND_STATUS,KB-PR-01 §7,L
+FS,Fund Setup & Static Data,FS4,Distributor Setup,FS-13,Distributor onboarding documentation,GUIDE,AI_KB,True,Medium,R1,A1,FSET,Fund Setup & Static Data Team,,KB-SVC-01 §7,L
+FS,Fund Setup & Static Data,FS4,Distributor Setup,FS-14,Add fund to distributor dealing agreement,EXECUTE,HUMAN_OPS,False,Medium,R4,A4,FSET,Fund Setup & Static Data Team,,KB-SVC-01 §8,L
+FS,Fund Setup & Static Data,FS4,Distributor Setup,FS-15,Static data correction request,MODIFY,HUMAN_OPS,False,Medium,R4,A4,FSET,Fund Setup & Static Data Team,,KB-SVC-01 §8,L
+FS,Fund Setup & Static Data,FS4,Distributor Setup,FS-16,Trailer fee or rebate terms,MODIFY,HUMAN_SPECIALIST,False,Medium,R4,A4,RM,Relationship Management,,KB-OPS-02 §3,L
+AK,Account Opening & KYC,AK1,Onboarding Requirements,AK-01,Documents for individual account opening,GUIDE,AI_KB,True,Medium,R1,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §2,H
+AK,Account Opening & KYC,AK1,Onboarding Requirements,AK-02,Documents for corporate or institutional account,GUIDE,AI_KB,True,Medium,R1,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §3,M
+AK,Account Opening & KYC,AK1,Onboarding Requirements,AK-03,Joint account requirements,GUIDE,AI_KB,True,Low,R0,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §4,L
+AK,Account Opening & KYC,AK1,Onboarding Requirements,AK-04,Nominee or omnibus account via distributor,GUIDE,AI_KB,True,Medium,R1,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §5,L
+AK,Account Opening & KYC,AK1,Onboarding Requirements,AK-05,Certification of copy documents,GUIDE,AI_KB,True,Low,R0,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §6,M
+AK,Account Opening & KYC,AK1,Onboarding Requirements,AK-06,Accepted proof of address,VALIDATE,AI_KB,True,Low,R0,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §7,M
+AK,Account Opening & KYC,AK2,Tax Self-certification,AK-07,Which FATCA/CRS form to use,GUIDE,AI_KB,True,Medium,R1,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §8,M
+AK,Account Opening & KYC,AK2,Tax Self-certification,AK-08,Completing W-8BEN or W-9,GUIDE,AI_KB,True,Medium,R1,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §8,L
+AK,Account Opening & KYC,AK2,Tax Self-certification,AK-09,Tax residency advice request,RECOMMEND,HUMAN_SPECIALIST,False,High,R4,A4,TAX,Tax Specialist Desk,,KB-OPS-01 §5,L
+AK,Account Opening & KYC,AK3,Application Status,AK-10,Account opening application status,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,ONB,Onboarding & KYC Team,ACCOUNT,KB-SVC-02 §9,H
+AK,Account Opening & KYC,AK3,Application Status,AK-11,Outstanding KYC documents for pending application,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,ONB,Onboarding & KYC Team,ACCOUNT,KB-SVC-02 §9,H
+AK,Account Opening & KYC,AK3,Application Status,AK-12,Expected timeline to account activation,QUERY,AI_KB,True,Low,R0,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §9,M
+AK,Account Opening & KYC,AK3,Application Status,AK-13,Application rejected – reason request,DIAGNOSE,HUMAN_SPECIALIST,False,High,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §6,L
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-14,Change of registered address,GUIDE,AI_KB,True,Medium,R1,A1,INVS,Investor Services – Account Maintenance,,KB-SVC-02 §10,M
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-15,Change of bank details for payments,MODIFY,HUMAN_OPS,False,High,R5,A5,INVS,Investor Services – Account Maintenance,,KB-SVC-02 §11,M
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-16,Change of name documentation,GUIDE,AI_KB,True,Low,R0,A1,INVS,Investor Services – Account Maintenance,,KB-SVC-02 §10,L
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-17,Add or remove authorised signatory,MODIFY,HUMAN_OPS,False,High,R5,A5,INVS,Investor Services – Account Maintenance,,KB-SVC-02 §10,L
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-18,Power of attorney registration,MODIFY,HUMAN_OPS,False,High,R5,A5,INVS,Investor Services – Account Maintenance,,KB-SVC-02 §10,L
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-19,Deceased investor and estate transmission,GUIDE,AI_KB,True,High,R1,A3,INVS,Investor Services – Account Maintenance,,KB-SVC-02 §12,L
+AK,Account Opening & KYC,AK4,Account Maintenance,AK-20,Periodic KYC refresh request,EXPLAIN,AI_KB,True,Medium,R1,A1,ONB,Onboarding & KYC Team,,KB-SVC-02 §13,M
+AM,AML / Sanctions Screening,AM1,Screening Process,AM-01,Why enhanced due diligence documents are requested,EXPLAIN,AI_KB,True,High,R1,A3,AML,Compliance – AML/CFT,,KB-SVC-03 §2,M
+AM,AML / Sanctions Screening,AM1,Screening Process,AM-02,Accepted source of funds or wealth evidence,GUIDE,AI_KB,True,High,R1,A3,AML,Compliance – AML/CFT,,KB-SVC-03 §3,M
+AM,AML / Sanctions Screening,AM1,Screening Process,AM-03,PEP declaration requirements,EXPLAIN,AI_KB,True,High,R1,A3,AML,Compliance – AML/CFT,,KB-SVC-03 §4,L
+AM,AML / Sanctions Screening,AM1,Screening Process,AM-04,General screening timeline,QUERY,AI_KB,True,Medium,R1,A1,AML,Compliance – AML/CFT,,KB-SVC-03 §5,L
+AM,AML / Sanctions Screening,AM2,Case-specific Screening Status,AM-05,Account or transaction on hold pending review,DIAGNOSE,HUMAN_SPECIALIST,False,High,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §6,M
+AM,AML / Sanctions Screening,AM2,Case-specific Screening Status,AM-06,Request for screening result or flag reason,QUERY,HUMAN_SPECIALIST,False,High,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §6,L
+AM,AML / Sanctions Screening,AM2,Case-specific Screening Status,AM-07,Sanctions name match clearance,QUERY,HUMAN_SPECIALIST,False,High,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §6,L
+AM,AML / Sanctions Screening,AM2,Case-specific Screening Status,AM-08,Redemption blocked due to AML review,DIAGNOSE,HUMAN_SPECIALIST,False,High,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §6,L
+AM,AML / Sanctions Screening,AM3,Ongoing Monitoring,AM-09,Periodic review documentation request,EXPLAIN,AI_KB,True,Medium,R1,A1,AML,Compliance – AML/CFT,,KB-SVC-03 §8,L
+AM,AML / Sanctions Screening,AM3,Ongoing Monitoring,AM-10,High-risk jurisdiction investor eligibility,VALIDATE,HUMAN_SPECIALIST,False,High,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §6,L
+AM,AML / Sanctions Screening,AM3,Ongoing Monitoring,AM-11,Third-party payment acceptance policy,VALIDATE,AI_KB,True,High,R1,A3,AML,Compliance – AML/CFT,,KB-SVC-03 §7,M
+AM,AML / Sanctions Screening,AM3,Ongoing Monitoring,AM-12,Cash or third-party payment rejection explanation,EXPLAIN,AI_KB,True,Medium,R1,A1,AML,Compliance – AML/CFT,,KB-SVC-03 §7,L
+AM,AML / Sanctions Screening,AM4,Distributor Reliance,AM-13,Distributor reliance and introducer certificate,EXPLAIN,AI_KB,True,Medium,R1,A1,AML,Compliance – AML/CFT,,KB-SVC-03 §9,L
+AM,AML / Sanctions Screening,AM4,Distributor Reliance,AM-14,Distributor AML due diligence questionnaire,REQUEST_DOCUMENT,HUMAN_SPECIALIST,False,Medium,R5,A5,AML,Compliance – AML/CFT,,KB-SVC-03 §9,L
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-01,How to submit a subscription,GUIDE,AI_KB,True,Low,R0,A1,DEAL,Dealing Team,,KB-SVC-04 §2,M
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-02,How to submit a redemption,GUIDE,AI_KB,True,Low,R0,A1,DEAL,Dealing Team,,KB-SVC-04 §2,M
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-03,How to switch between funds,GUIDE,AI_KB,True,Low,R0,A1,DEAL,Dealing Team,,KB-SVC-04 §2,M
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-04,Forward pricing – which NAV applies,EXPLAIN,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §3,H
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-05,Late order treatment,EXPLAIN,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §4,H
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-06,Faxed or emailed instructions and originals,VALIDATE,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §5,M
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-07,Regular savings plan rules,GUIDE,AI_KB,True,Low,R0,A1,DEAL,Dealing Team,,KB-SVC-04 §6,L
+DL,"Dealing – Subscription, Redemption & Switch",DL1,Order Placement Rules,DL-08,Minimum holding and partial redemptions,EXPLAIN,AI_KB,True,Low,R0,A1,DEAL,Dealing Team,,KB-SVC-04 §7,M
+DL,"Dealing – Subscription, Redemption & Switch",DL2,Order Status,DL-09,Subscription order status,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,DEAL,Dealing Team,ORDER,KB-SVC-04 §8,H
+DL,"Dealing – Subscription, Redemption & Switch",DL2,Order Status,DL-10,Redemption order status,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,DEAL,Dealing Team,ORDER,KB-SVC-04 §8,H
+DL,"Dealing – Subscription, Redemption & Switch",DL2,Order Status,DL-11,Switch order status,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,DEAL,Dealing Team,ORDER,KB-SVC-04 §8,M
+DL,"Dealing – Subscription, Redemption & Switch",DL2,Order Status,DL-12,Contract note not received,QUERY,AI_SNAPSHOT,True,Low,R2,A2,DEAL,Dealing Team,ORDER,KB-SVC-04 §8,H
+DL,"Dealing – Subscription, Redemption & Switch",DL2,Order Status,DL-13,Units allotted and price applied,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,DEAL,Dealing Team,ORDER,KB-SVC-04 §3,M
+DL,"Dealing – Subscription, Redemption & Switch",DL3,Order Amendments,DL-14,Cancel a pending order,CANCEL,HUMAN_OPS,False,High,R4,A4,DEAL,Dealing Team,,KB-SVC-04 §9,M
+DL,"Dealing – Subscription, Redemption & Switch",DL3,Order Amendments,DL-15,Amend order amount or fund,MODIFY,HUMAN_OPS,False,High,R4,A4,DEAL,Dealing Team,,KB-SVC-04 §9,L
+DL,"Dealing – Subscription, Redemption & Switch",DL3,Order Amendments,DL-16,Duplicate order reported,CANCEL,HUMAN_OPS,False,High,R4,A4,DEAL,Dealing Team,,KB-SVC-04 §9,L
+DL,"Dealing – Subscription, Redemption & Switch",DL3,Order Amendments,DL-17,Backdating or price correction request,MODIFY,HUMAN_SPECIALIST,False,High,R4,A4,DEAL,Dealing Team,,KB-SVC-04 §10,L
+DL,"Dealing – Subscription, Redemption & Switch",DL4,Transfers & Special Dealing,DL-18,Transfer of ownership,GUIDE,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §11,L
+DL,"Dealing – Subscription, Redemption & Switch",DL4,Transfers & Special Dealing,DL-19,In-specie subscription or redemption,EXECUTE,HUMAN_SPECIALIST,False,High,R4,A4,DEAL,Dealing Team,,KB-SVC-04 §12,L
+DL,"Dealing – Subscription, Redemption & Switch",DL4,Transfers & Special Dealing,DL-20,Dilution levy or swing pricing applied,EXPLAIN,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §13,L
+DL,"Dealing – Subscription, Redemption & Switch",DL4,Transfers & Special Dealing,DL-21,Redemption fee or short-term trading charge,EXPLAIN,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §13,L
+DL,"Dealing – Subscription, Redemption & Switch",DL4,Transfers & Special Dealing,DL-22,Large redemption and redemption gate,EXPLAIN,AI_KB,True,Medium,R1,A1,DEAL,Dealing Team,,KB-SVC-04 §14,L
+NV,NAV & Pricing,NV1,Price Publication,NV-01,When NAV is published,QUERY,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §3,H
+NV,NAV & Pricing,NV1,Price Publication,NV-02,Where to find daily prices,QUERY,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §3,M
+NV,NAV & Pricing,NV1,Price Publication,NV-03,NAV for a specific date,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,FA,Fund Accounting – Pricing,NAV,KB-SVC-05 §3,H
+NV,NAV & Pricing,NV1,Price Publication,NV-04,Price not yet published or delayed,DIAGNOSE,AI_SNAPSHOT,True,Medium,R2,A2,FA,Fund Accounting – Pricing,NAV,KB-SVC-05 §4,M
+NV,NAV & Pricing,NV2,Pricing Methodology,NV-05,How NAV is calculated,EXPLAIN,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §2,L
+NV,NAV & Pricing,NV2,Pricing Methodology,NV-06,Swing pricing explanation,EXPLAIN,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §5,L
+NV,NAV & Pricing,NV2,Pricing Methodology,NV-07,Fair value pricing explanation,EXPLAIN,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §6,L
+NV,NAV & Pricing,NV2,Pricing Methodology,NV-08,Single pricing versus bid/offer,EXPLAIN,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §7,L
+NV,NAV & Pricing,NV2,Pricing Methodology,NV-09,Why NAV differs between share classes,EXPLAIN,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §8,L
+NV,NAV & Pricing,NV3,Pricing Errors,NV-10,Suspected NAV error report,DIAGNOSE,HUMAN_SPECIALIST,False,High,R4,A4,FA,Fund Accounting – Pricing,,KB-SVC-05 §9,L
+NV,NAV & Pricing,NV3,Pricing Errors,NV-11,NAV error compensation policy,EXPLAIN,AI_KB,True,Medium,R1,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §10,L
+NV,NAV & Pricing,NV3,Pricing Errors,NV-12,Compensation payment status after pricing error,QUERY,AI_SNAPSHOT,True,High,R3,A3,FA,Fund Accounting – Pricing,PAYMENT,KB-SVC-05 §10,L
+NV,NAV & Pricing,NV3,Pricing Errors,NV-13,Restated NAV notification,QUERY,AI_SNAPSHOT,True,High,R3,A3,FA,Fund Accounting – Pricing,NAV,KB-SVC-05 §11,L
+NV,NAV & Pricing,NV4,Valuations & Performance,NV-14,Holding valuation query,CALCULATE,AI_SNAPSHOT,True,Medium,R2,A2,FA,Fund Accounting – Pricing,HOLDING,KB-SVC-05 §12,M
+NV,NAV & Pricing,NV4,Valuations & Performance,NV-15,Factsheet or performance data request,QUERY,AI_KB,True,Low,R0,A1,FA,Fund Accounting – Pricing,,KB-SVC-05 §12,M
+NV,NAV & Pricing,NV4,Valuations & Performance,NV-16,Investment advice request (standard decline),RECOMMEND,AI_KB,True,High,R1,A3,FA,Fund Accounting – Pricing,,KB-SVC-05 §13,M
+CS,Cash Settlement & Reconciliation,CS1,Subscription Monies,CS-01,Payment instructions for subscriptions,GUIDE,AI_KB,True,High,R1,A3,CASH,Cash Management Team,,KB-SVC-06 §2,H
+CS,Cash Settlement & Reconciliation,CS1,Subscription Monies,CS-02,Settlement deadline for subscription monies,QUERY,AI_KB,True,Medium,R1,A1,CASH,Cash Management Team,,KB-SVC-06 §3,M
+CS,Cash Settlement & Reconciliation,CS1,Subscription Monies,CS-03,Payment received confirmation,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,CASH,Cash Management Team,PAYMENT,KB-SVC-06 §4,H
+CS,Cash Settlement & Reconciliation,CS1,Subscription Monies,CS-04,Unallocated or unmatched incoming payment,EXECUTE,HUMAN_OPS,False,High,R4,A4,CASH,Cash Management Team,,KB-SVC-06 §4,M
+CS,Cash Settlement & Reconciliation,CS1,Subscription Monies,CS-05,Late settlement interest or cost,EXPLAIN,AI_KB,True,Medium,R1,A1,CASH,Cash Management Team,,KB-SVC-06 §5,L
+CS,Cash Settlement & Reconciliation,CS2,Redemption Proceeds,CS-06,Redemption proceeds payment date,PREDICT,AI_SNAPSHOT,True,Medium,R2,A2,CASH,Cash Management Team,PAYMENT,KB-SVC-06 §6,H
+CS,Cash Settlement & Reconciliation,CS2,Redemption Proceeds,CS-07,Redemption proceeds not received,DIAGNOSE,AI_SNAPSHOT,True,High,R3,A3,CASH,Cash Management Team,PAYMENT,KB-SVC-06 §6,H
+CS,Cash Settlement & Reconciliation,CS2,Redemption Proceeds,CS-08,Payment returned by beneficiary bank,EXECUTE,HUMAN_OPS,False,High,R4,A4,CASH,Cash Management Team,,KB-SVC-06 §7,L
+CS,Cash Settlement & Reconciliation,CS2,Redemption Proceeds,CS-09,Payment currency and FX for proceeds,EXPLAIN,AI_KB,True,Low,R0,A1,CASH,Cash Management Team,,KB-SVC-06 §8,L
+CS,Cash Settlement & Reconciliation,CS2,Redemption Proceeds,CS-10,Bank charges deducted from proceeds,EXPLAIN,AI_KB,True,Low,R0,A1,CASH,Cash Management Team,,KB-SVC-06 §8,M
+CS,Cash Settlement & Reconciliation,CS3,Reconciliation,CS-11,Distributor position reconciliation break,COMPARE,HUMAN_OPS,False,High,R4,A4,REC,Reconciliation Team,,KB-SVC-06 §9,M
+CS,Cash Settlement & Reconciliation,CS3,Reconciliation,CS-12,Holdings mismatch between distributor and register,COMPARE,HUMAN_OPS,False,High,R4,A4,REC,Reconciliation Team,,KB-SVC-06 §9,L
+CS,Cash Settlement & Reconciliation,CS3,Reconciliation,CS-13,Statement versus payment record discrepancy,DIAGNOSE,AI_SNAPSHOT,True,Medium,R2,A2,REC,Reconciliation Team,PAYMENT,KB-SVC-06 §6,L
+CS,Cash Settlement & Reconciliation,CS3,Reconciliation,CS-14,Daily reconciliation file explanation,EXPLAIN,AI_KB,True,Low,R0,A1,REC,Reconciliation Team,,KB-SVC-06 §9,L
+CS,Cash Settlement & Reconciliation,CS4,Commissions & Fees,CS-15,Trailer commission payment date,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,CASH,Cash Management Team,COMMISSION,KB-SVC-06 §10,M
+CS,Cash Settlement & Reconciliation,CS4,Commissions & Fees,CS-16,Commission statement calculation query,EXPLAIN,AI_SNAPSHOT,True,Medium,R2,A2,CASH,Cash Management Team,COMMISSION,KB-SVC-06 §10,L
+CS,Cash Settlement & Reconciliation,CS4,Commissions & Fees,CS-17,Rebate or commission dispute,COMPLAIN,HUMAN_SPECIALIST,False,High,R4,A4,RM,Relationship Management,,KB-OPS-02 §3,L
+DR,Distributions & Reporting,DR1,Dividends & Distributions,DR-01,Distribution policy and frequency,QUERY,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §2,M
+DR,Distributions & Reporting,DR1,Dividends & Distributions,DR-02,"Ex-date, record date and pay date",EXPLAIN,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §3,M
+DR,Distributions & Reporting,DR1,Dividends & Distributions,DR-03,Distribution amount for a period,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,RPT,Distribution & Reporting Team,DISTRIBUTION,KB-SVC-07 §3,H
+DR,Distributions & Reporting,DR1,Dividends & Distributions,DR-04,Distribution not received,DIAGNOSE,AI_SNAPSHOT,True,Medium,R2,A2,RPT,Distribution & Reporting Team,DISTRIBUTION,KB-SVC-07 §5,H
+DR,Distributions & Reporting,DR1,Dividends & Distributions,DR-05,Change distribution option,MODIFY,HUMAN_OPS,False,Medium,R4,A4,RPT,Distribution & Reporting Team,,KB-SVC-07 §4,L
+DR,Distributions & Reporting,DR1,Dividends & Distributions,DR-06,Reinvestment price and units,EXPLAIN,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §4,L
+DR,Distributions & Reporting,DR2,Investor Statements,DR-07,Periodic statement schedule,QUERY,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §6,H
+DR,Distributions & Reporting,DR2,Investor Statements,DR-08,Duplicate or historical statement request,REQUEST_DOCUMENT,HUMAN_OPS,False,Low,R3,A4,RPT,Distribution & Reporting Team,,KB-SVC-07 §6,M
+DR,Distributions & Reporting,DR2,Investor Statements,DR-09,Contract note field explanation,EXPLAIN,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §7,L
+DR,Distributions & Reporting,DR2,Investor Statements,DR-10,Statement delivery preference change,MODIFY,HUMAN_OPS,False,Low,R3,A4,RPT,Distribution & Reporting Team,,KB-SVC-07 §6,L
+DR,Distributions & Reporting,DR3,Tax & Regulatory Reports,DR-11,Tax voucher availability,QUERY,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §8,M
+DR,Distributions & Reporting,DR3,Tax & Regulatory Reports,DR-12,Tax treatment interpretation,RECOMMEND,HUMAN_SPECIALIST,False,High,R4,A4,TAX,Tax Specialist Desk,,KB-OPS-01 §5,L
+DR,Distributions & Reporting,DR3,Tax & Regulatory Reports,DR-13,CRS and FATCA reporting content,EXPLAIN,AI_KB,True,Medium,R1,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §9,L
+DR,Distributions & Reporting,DR3,Tax & Regulatory Reports,DR-14,Annual and semi-annual reports,QUERY,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §10,L
+DR,Distributions & Reporting,DR4,Distributor Reports,DR-15,Distributor report schedule,QUERY,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §11,L
+DR,Distributions & Reporting,DR4,Distributor Reports,DR-16,Report file format and field definitions,QUERY,AI_KB,True,Low,R0,A1,RPT,Distribution & Reporting Team,,KB-SVC-07 §11,L
+DR,Distributions & Reporting,DR4,Distributor Reports,DR-17,Custom report request,REQUEST_DOCUMENT,HUMAN_OPS,False,Low,R3,A4,RPT,Distribution & Reporting Team,,KB-SVC-07 §11,L
+SI,System Issues,SI1,Investor Portal,SI-01,Portal login failure or account locked,DIAGNOSE,IT_INCIDENT,False,Medium,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §3,H
+SI,System Issues,SI1,Investor Portal,SI-02,Password reset not working,DIAGNOSE,IT_INCIDENT,False,Medium,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §3,H
+SI,System Issues,SI1,Investor Portal,SI-03,Portal page error or timeout,DIAGNOSE,IT_INCIDENT,False,Medium,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §8,M
+SI,System Issues,SI1,Investor Portal,SI-04,How to register for the investor portal,GUIDE,AI_KB,True,Low,R0,A1,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §2,M
+SI,System Issues,SI2,Electronic Dealing & File Transfer,SI-05,SWIFT or electronic order rejected,DIAGNOSE,IT_INCIDENT,False,High,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §6,M
+SI,System Issues,SI2,Electronic Dealing & File Transfer,SI-06,SFTP file transmission failure,DIAGNOSE,IT_INCIDENT,False,High,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §7,M
+SI,System Issues,SI2,Electronic Dealing & File Transfer,SI-07,Missing daily file or report,DIAGNOSE,IT_INCIDENT,False,High,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §7,M
+SI,System Issues,SI2,Electronic Dealing & File Transfer,SI-08,New electronic dealing connectivity setup,EXECUTE,HUMAN_OPS,False,Medium,R4,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §6,L
+SI,System Issues,SI3,Data & Batch,SI-09,Report shows incorrect or missing data,DIAGNOSE,IT_INCIDENT,False,High,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §8,M
+SI,System Issues,SI3,Data & Batch,SI-10,Batch delay affecting statements,DIAGNOSE,IT_INCIDENT,False,Medium,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §8,L
+SI,System Issues,SI3,Data & Batch,SI-11,Duplicate system notifications,DIAGNOSE,IT_INCIDENT,False,Low,R3,A4,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §8,L
+SI,System Issues,SI4,Service Status,SI-12,Planned maintenance window,QUERY,AI_KB,True,Low,R0,A1,IT,IT Service Desk – Fund Servicing Applications,,KB-SVC-08 §4,L
+SI,System Issues,SI4,Service Status,SI-13,Known outage status enquiry,QUERY,AI_SNAPSHOT,True,Medium,R2,A2,IT,IT Service Desk – Fund Servicing Applications,INCIDENT,KB-SVC-08 §9,L

@@ -1,0 +1,8 @@
+.env
+.index/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+data/qa/qa_bank_learned.jsonl
+.DS_Store

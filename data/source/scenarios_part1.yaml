@@ -1,0 +1,942 @@
+# =============================================================================
+# Operations Copilot – Scenario source of truth (Part 1: FS, AK, AM, DL)
+# -----------------------------------------------------------------------------
+# One entry per L3 scenario. Fields:
+#   id        L3 scenario id                    boundary  capability boundary
+#   name      L3 scenario name                  risk      Low | Medium | High
+#   team      owning / receiving team code      snapshot  system-snapshot template
+#   kb        gold knowledge-base reference     vol       ticket volume band H/M/L
+#   q         training questions [requester, text]  (go to the QA bank)
+#   e         HELD-OUT evaluation question [requester, text] (never shown to the classifier)
+#   a         approved standard answer (AI_KB / AI_SNAPSHOT only)
+# Requesters: DIST = distributor, IFA = fund broker / adviser, INV = individual investor
+# All fund names, ISINs and policies are FICTIONAL ("Northwind Global Funds").
+# =============================================================================
+domains:
+- code: FS
+  name: Fund Setup & Static Data
+  l2:
+  - code: FS1
+    name: Fund & Share Class Information
+    scenarios:
+    - id: FS-01
+      name: Share class availability and ISIN lookup
+      boundary: AI_KB
+      risk: Low
+      team: FSET
+      kb: KB-PR-01 §1
+      vol: M
+      q:
+      - [IFA, "Can you send me the ISIN for the Northwind Global Equity Fund A USD accumulating class?"]
+      - [DIST, "Which share classes of the Asia Pacific Bond Fund are available and what are their ISIN codes?"]
+      e: [INV, "What is the ISIN code of the SGD hedged class of the Multi-Asset Income Fund?"]
+      a: "The share classes and ISIN codes for each Northwind fund are listed in the Prospectus fund table. For example, Northwind Global Equity Fund A USD Acc is LUNWGE00A001, A SGD-H Acc is LUNWGE00S002 and I USD Acc is LUNWGE00I003. Class I is available to institutional investors only; Class A is available to all investors."
+    - id: FS-02
+      name: Minimum initial and subsequent investment
+      boundary: AI_KB
+      risk: Low
+      team: FSET
+      kb: KB-PR-01 §2
+      vol: H
+      q:
+      - [INV, "What is the minimum amount I need to invest in the Global Equity Fund?"]
+      - [IFA, "What are the minimum initial and top-up amounts for Class I of the Multi-Asset Income Fund?"]
+      - [DIST, "Is there a minimum subsequent subscription for the SGD hedged classes?"]
+      e: [INV, "How much money do I need to start investing in one of your Class A funds, and how much for additional purchases?"]
+      a: "For Class A shares the minimum initial investment is USD 1,000 (SGD 1,000 for SGD-hedged classes) and the minimum subsequent investment is USD 500 (SGD 500). For Class I shares, which are reserved for institutional investors, the minimum initial investment is USD 1,000,000 and the minimum subsequent investment is USD 100,000. The Board may waive these minimums at its discretion."
+    - id: FS-03
+      name: Share class currency and hedged class explanation
+      boundary: AI_KB
+      risk: Low
+      team: FSET
+      kb: KB-PR-01 §1
+      vol: L
+      q:
+      - [INV, "What does SGD-H mean in the share class name?"]
+      - [IFA, "How does the currency hedging work on the SGD hedged share classes?"]
+      e: [INV, "Is the SGD hedged class protected against changes in the USD to SGD exchange rate?"]
+      a: "'SGD-H' denotes a share class denominated in Singapore dollars that is hedged against the fund's base currency (USD). Hedging aims to reduce, but cannot eliminate, the effect of USD/SGD exchange rate movements; hedging costs and any gains or losses are borne by that share class only. Unhedged classes are exposed to exchange rate movements in full."
+    - id: FS-04
+      name: Dealing frequency and valuation point
+      boundary: AI_KB
+      risk: Low
+      team: FSET
+      kb: KB-PR-01 §4
+      vol: L
+      q:
+      - [DIST, "Are the Northwind funds dealt daily or weekly?"]
+      - [IFA, "What is the valuation point used for the Asia Pacific Bond Fund?"]
+      e: [IFA, "How often can my clients buy and sell units, and at what time is the fund valued?"]
+      a: "All Northwind funds deal on every Business Day. The net asset value is calculated as at the valuation point on each Dealing Day, using closing market prices for that day. Orders received before the relevant cut-off time are dealt at that day's NAV."
+    - id: FS-05
+      name: Fees and charges by share class
+      boundary: AI_KB
+      risk: Medium
+      team: FSET
+      kb: KB-PR-01 §3
+      vol: H
+      q:
+      - [INV, "What is the initial sales charge on the Global Equity Fund Class A?"]
+      - [IFA, "Can you confirm the annual management fee for the Asia Pacific Bond Fund A and I classes?"]
+      - [DIST, "Is there a switching fee when moving between Northwind funds?"]
+      e: [INV, "What fees will I pay if I invest in the Multi-Asset Income Fund Class A?"]
+      a: "Charges vary by fund and class. For Class A, the initial charge is up to 5.00% for equity and multi-asset funds and up to 3.00% for the Asia Pacific Bond Fund; the Money Market Fund has no initial charge. Annual management fees for Class A are 1.50% (Global Equity and Sustainable Asia Equity), 1.25% (Multi-Asset Income), 1.00% (Asia Pacific Bond) and 0.25% (USD Money Market). A switching fee of up to 1.00% of the amount switched may apply. Your distributor may apply its own charges; please refer to the Prospectus and KIID for full details."
+  - code: FS2
+    name: Dealing Calendar & Cut-off
+    scenarios:
+    - id: FS-06
+      name: Dealing cut-off times by fund
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-PR-01 §4
+      vol: H
+      q:
+      - [DIST, "What is the dealing cut-off time for the Global Multi-Asset Income Fund?"]
+      - [IFA, "By what time do I need to submit orders for the Asia Pacific Bond Fund to get today's price?"]
+      - [INV, "What is the latest time I can place a redemption for the Money Market Fund today?"]
+      e: [DIST, "Can you remind me of the cut-off times for each of the Northwind funds?"]
+      a: "Dealing cut-off times are: 13:00 Luxembourg time (CET/CEST) for the Global Equity and Global Multi-Asset Income funds; 12:00 Luxembourg time for the USD Money Market Fund; and 17:00 Singapore time (SGT) for the Asia Pacific Bond and Sustainable Asia Equity funds. Orders must be received by the fund servicing team before the cut-off on a Dealing Day to be dealt at that day's NAV."
+    - id: FS-07
+      name: Non-dealing days and holiday calendar
+      boundary: AI_KB
+      risk: Low
+      team: DEAL
+      kb: KB-SVC-01 §3
+      vol: M
+      q:
+      - [DIST, "Is next Friday a dealing day for the Asia Pacific Bond Fund? It's a Singapore public holiday."]
+      - [IFA, "Where can I find the 2026 non-dealing day calendar?"]
+      e: [DIST, "Will the funds be open for dealing during the Christmas and New Year holidays?"]
+      a: "A Dealing Day is any day on which banks are open for business in Luxembourg. For the Asia Pacific Bond and Sustainable Asia Equity funds, days on which the Singapore Exchange is closed are also non-dealing days. The full non-dealing day calendar for the following year is published by 1 December on the Northwind website and investor portal. Orders received on a non-dealing day are dealt on the next Dealing Day."
+    - id: FS-08
+      name: Cut-off for electronic platform orders
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-01 §4
+      vol: L
+      q:
+      - [DIST, "Does the cut-off apply to the time we send the SWIFT message or the time you receive it?"]
+      - [DIST, "Is the cut-off for Calastone orders the same as for fax orders?"]
+      e: [DIST, "Our platform submitted an order at 12:59 CET but your system logged it at 13:02. Which cut-off time counts?"]
+      a: "The same fund cut-off times apply to all channels, including SWIFT and Calastone. The time that counts is the time the order is received in the fund servicing system, not the time it was sent by the platform. Orders received after the cut-off are dealt on the next Dealing Day. We recommend that platforms build in a buffer ahead of the cut-off."
+  - code: FS3
+    name: Fund Lifecycle Events
+    scenarios:
+    - id: FS-09
+      name: New fund or share class launch
+      boundary: AI_KB
+      risk: Low
+      team: FSET
+      kb: KB-SVC-01 §5
+      vol: L
+      q:
+      - [DIST, "When will the new share class be available for dealing and what is the initial offer price?"]
+      - [IFA, "How are orders handled during an initial offer period?"]
+      e: [DIST, "We heard Northwind is launching a new class next month. How does the launch process work for distributors?"]
+      a: "New funds and share classes are launched with an initial offer period, during which shares are issued at the initial offer price stated in the launch notice (typically USD 10 or SGD 10 per share). Distributors are notified by launch notice at least 10 Business Days before the first dealing date, together with the ISIN and static data. Orders during the initial offer period must be received by the cut-off on the last day of the offer period."
+    - id: FS-10
+      name: Fund merger or closure notice
+      boundary: AI_KB
+      risk: Medium
+      team: FSET
+      kb: KB-PR-01 §8
+      vol: L
+      q:
+      - [INV, "I received a letter saying my fund will merge. What does this mean for me?"]
+      - [IFA, "If a Northwind fund is closed, what options do my clients have?"]
+      e: [INV, "My fund is being liquidated according to a notice. Can I get my money out before that without charges?"]
+      a: "Investors receive at least 30 calendar days' written notice of a fund merger or closure. During the notice period you may redeem or switch your shares free of any redemption or switching charges. If you take no action, your holding will be exchanged into the receiving fund (merger) or the liquidation proceeds will be paid to your registered bank account (closure). The investor notice sets out the key dates."
+    - id: FS-11
+      name: Soft-closed fund rules
+      boundary: AI_KB
+      risk: Low
+      team: FSET
+      kb: KB-PR-01 §8
+      vol: L
+      q:
+      - [IFA, "Can a new client still invest in the Sustainable Asia Equity Fund?"]
+      - [DIST, "What does soft-closed mean for existing holders of the Sustainable Asia Equity Fund?"]
+      e: [IFA, "Is the Sustainable Asia Equity Fund closed to new subscriptions?"]
+      a: "The Northwind Sustainable Asia Equity Fund has been soft-closed to new investors since 1 March 2025 to protect the fund's capacity. Existing shareholders may continue to subscribe, including through existing regular savings plans, and redemptions are not affected. Subscriptions from new investors are rejected and any monies returned."
+    - id: FS-12
+      name: Dealing suspension status of a fund
+      boundary: AI_SNAPSHOT
+      risk: High
+      team: FSET
+      snapshot: FUND_STATUS
+      kb: KB-PR-01 §7
+      vol: L
+      q:
+      - [DIST, "Is dealing in the Asia Pacific Bond Fund currently suspended?"]
+      - [INV, "I heard my fund has stopped dealing. Is that true and when will it resume?"]
+      e: [IFA, "Can you confirm whether there is any suspension of dealing on the Global Equity Fund right now?"]
+      a: "Our records show that the dealing status of {fund_class} is {dealing_status}, effective from {effective_from} (reference {notice_ref}). If dealing is suspended, orders received during the suspension are processed at the first NAV calculated after dealing resumes, unless they are withdrawn before then. Updates are published on the Northwind website."
+  - code: FS4
+    name: Distributor Setup
+    scenarios:
+    - id: FS-13
+      name: Distributor onboarding documentation
+      boundary: AI_KB
+      risk: Medium
+      team: FSET
+      kb: KB-SVC-01 §7
+      vol: L
+      q:
+      - [DIST, "What documents do we need to provide to become a distributor of Northwind funds?"]
+      - [DIST, "How long does distributor onboarding usually take?"]
+      e: [DIST, "We want to start distributing Northwind funds. What is the setup process on the fund servicing side?"]
+      a: "To be set up as a distributor, we require a signed distribution agreement with the Management Company, the completed Distributor Information Form, regulatory licence evidence, an AML/CFT due diligence questionnaire, authorised signatory list and Standard Settlement Instructions. Setup normally takes around 10 Business Days after all documents are received in good order."
+    - id: FS-14
+      name: Add fund to distributor dealing agreement
+      boundary: HUMAN_OPS
+      risk: Medium
+      team: FSET
+      kb: KB-SVC-01 §8
+      vol: L
+      q:
+      - [DIST, "Please add the Multi-Asset Income Fund I USD class to our dealing permissions."]
+      - [DIST, "We need the Money Market Fund enabled for our nominee account from next week."]
+      e: [DIST, "Can you enable the Sustainable Asia Equity Fund on our distributor account so we can trade it?"]
+    - id: FS-15
+      name: Static data correction request
+      boundary: HUMAN_OPS
+      risk: Medium
+      team: FSET
+      kb: KB-SVC-01 §8
+      vol: L
+      q:
+      - [DIST, "The share class currency for LUNWAB00S012 shows USD in your file but it should be SGD. Please correct it."]
+      - [DIST, "The fund name in our daily file is truncated. Can you fix the static data?"]
+      e: [DIST, "Your static data file has the wrong distribution frequency for the bond fund. Please update it."]
+    - id: FS-16
+      name: Trailer fee or rebate terms
+      boundary: HUMAN_SPECIALIST
+      risk: Medium
+      team: RM
+      kb: KB-OPS-02 §3
+      vol: L
+      q:
+      - [DIST, "Can we negotiate a higher trailer fee rate on the Global Equity Fund?"]
+      - [DIST, "What rebate rate applies to our institutional assets in the I classes?"]
+      e: [DIST, "We would like to review our commission arrangement for next year. Who can discuss this?"]
+
+- code: AK
+  name: Account Opening & KYC
+  l2:
+  - code: AK1
+    name: Onboarding Requirements
+    scenarios:
+    - id: AK-01
+      name: Documents for individual account opening
+      boundary: AI_KB
+      risk: Medium
+      team: ONB
+      kb: KB-SVC-02 §2
+      vol: H
+      q:
+      - [INV, "What documents do I need to open an account with Northwind?"]
+      - [IFA, "My client wants to invest directly. What KYC documents should he submit?"]
+      - [INV, "Is a Singapore NRIC enough as ID for opening an account?"]
+      e: [INV, "I want to open an individual account. Can you list everything I have to send?"]
+      a: "To open an individual account we require: a completed and signed application form; a certified copy of a valid passport or national identity card (a Singapore NRIC is accepted for Singapore residents); a certified proof of residential address dated within the last 3 months; a completed FATCA/CRS individual self-certification; and bank account details in your own name for redemption and distribution payments. Additional documents may be requested under our due diligence procedures."
+    - id: AK-02
+      name: Documents for corporate or institutional account
+      boundary: AI_KB
+      risk: Medium
+      team: ONB
+      kb: KB-SVC-02 §3
+      vol: M
+      q:
+      - [DIST, "What documents are needed to open an account for a corporate investor?"]
+      - [IFA, "My client is a private investment company. What KYC is required?"]
+      e: [DIST, "We are onboarding an institutional client. What is the full corporate KYC checklist?"]
+      a: "For corporate and institutional investors we require: certificate of incorporation; constitution or memorandum and articles; register of directors; register of shareholders and identification of beneficial owners holding 25% or more; board resolution authorising the investment; authorised signatory list with specimen signatures; identification and address evidence for directors, beneficial owners and signatories; CRS entity self-certification; and the applicable US tax form (W-8BEN-E or W-9). Documents must be certified."
+    - id: AK-03
+      name: Joint account requirements
+      boundary: AI_KB
+      risk: Low
+      team: ONB
+      kb: KB-SVC-02 §4
+      vol: L
+      q:
+      - [INV, "Can my wife and I open a joint account and what do we both need to provide?"]
+      - [IFA, "For joint holders, does each person need to sign redemption instructions?"]
+      e: [INV, "We want to hold the investment jointly. How does that work for signing instructions?"]
+      a: "Joint accounts may have up to four holders. Each joint holder must provide the full individual KYC documents and a separate FATCA/CRS self-certification. The application form must state the signing mandate: either 'any one to sign' or 'all to sign'. If no mandate is stated, instructions must be signed by all holders."
+    - id: AK-04
+      name: Nominee or omnibus account via distributor
+      boundary: AI_KB
+      risk: Medium
+      team: ONB
+      kb: KB-SVC-02 §5
+      vol: L
+      q:
+      - [DIST, "Can we open a nominee account to hold units on behalf of our underlying clients?"]
+      - [DIST, "Do you need KYC on each underlying client in an omnibus account?"]
+      e: [DIST, "What are the requirements for setting up an omnibus nominee account with the fund servicing team?"]
+      a: "Regulated distributors may hold shares through a nominee or omnibus account in their own name on behalf of underlying clients. The distributor completes the institutional KYC for the nominee entity and provides a reliance letter confirming it performs AML/CFT due diligence on its underlying clients and will provide records on request. The fund servicing team does not register the underlying clients individually."
+    - id: AK-05
+      name: Certification of copy documents
+      boundary: AI_KB
+      risk: Low
+      team: ONB
+      kb: KB-SVC-02 §6
+      vol: M
+      q:
+      - [INV, "Who can certify my passport copy?"]
+      - [IFA, "What wording is required on certified true copies?"]
+      e: [INV, "Do my documents need to be certified, and if so by whom?"]
+      a: "Copies must be certified by a lawyer, notary public, chartered accountant, bank officer or an employee of a regulated distributor. The certifier must sign and date the copy, print their name, position and organisation, and include the wording 'I certify that this is a true copy of the original and the photograph is a true likeness of the individual'. Certification must be dated within the last 6 months."
+    - id: AK-06
+      name: Accepted proof of address
+      boundary: AI_KB
+      risk: Low
+      team: ONB
+      kb: KB-SVC-02 §7
+      vol: M
+      q:
+      - [INV, "Can I use my mobile phone bill as proof of address?"]
+      - [IFA, "How recent does the proof of address need to be?"]
+      e: [INV, "Which documents do you accept to prove my home address?"]
+      a: "We accept a utility bill (electricity, water or gas, but not mobile phone bills), a bank or credit card statement, a government-issued letter or tax assessment, or a tenancy agreement. The document must show your full name and residential address and be dated within the last 3 months. P.O. box addresses are not accepted."
+  - code: AK2
+    name: Tax Self-certification
+    scenarios:
+    - id: AK-07
+      name: Which FATCA/CRS form to use
+      boundary: AI_KB
+      risk: Medium
+      team: ONB
+      kb: KB-SVC-02 §8
+      vol: M
+      q:
+      - [INV, "Which tax form do I need to complete when opening my account?"]
+      - [DIST, "Do corporate clients need to fill the CRS entity self-certification as well as a W-8BEN-E?"]
+      e: [IFA, "What CRS or FATCA forms are required for an individual versus a company?"]
+      a: "Individuals complete the Northwind Individual Tax Residency Self-Certification (covering FATCA and CRS); US persons must also provide a W-9, and non-US individuals may be asked for a W-8BEN. Entities complete the Entity Tax Residency Self-Certification together with a W-8BEN-E or W-9. All forms are available on the Northwind website. We cannot advise on your tax status; please consult a tax adviser if you are unsure."
+    - id: AK-08
+      name: Completing W-8BEN or W-9
+      boundary: AI_KB
+      risk: Medium
+      team: ONB
+      kb: KB-SVC-02 §8
+      vol: L
+      q:
+      - [INV, "My W-8BEN was rejected. What are the common mistakes?"]
+      - [IFA, "How long is a W-8BEN valid for?"]
+      e: [INV, "Do I need to renew my W-8BEN form and how often?"]
+      a: "A W-8BEN generally remains valid until the last day of the third calendar year after the year it was signed, unless your circumstances change. Common reasons for rejection are a missing date of birth, missing foreign tax identification number, an unsigned or undated form, or a mismatch with the address held on the account. We cannot provide tax advice on how to complete the form."
+    - id: AK-09
+      name: Tax residency advice request
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: TAX
+      kb: KB-OPS-01 §5
+      vol: L
+      q:
+      - [INV, "I live in Singapore but have a US green card. Am I a US person for tax purposes?"]
+      - [INV, "Which country should I declare as my tax residence? I split my time between Malaysia and Singapore."]
+      e: [INV, "Can you tell me if I need to report this investment to the IRS?"]
+  - code: AK3
+    name: Application Status
+    scenarios:
+    - id: AK-10
+      name: Account opening application status
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: ONB
+      snapshot: ACCOUNT
+      kb: KB-SVC-02 §9
+      vol: H
+      q:
+      - [INV, "I sent my account opening forms last week. Has my account been opened yet?"]
+      - [IFA, "Can you check the status of my client's new account application?"]
+      - [DIST, "What's the status of the corporate application we submitted on Monday?"]
+      e: [INV, "Could you let me know where my new account application stands?"]
+      a: "Our records show that application {account_ref}, received on {received_date}, currently has the status {application_status} (KYC status: {kyc_status}). Applications with complete documentation are normally processed within 2 Business Days; cases requiring enhanced due diligence may take up to 10 Business Days. We will notify you once the account is active."
+    - id: AK-11
+      name: Outstanding KYC documents for pending application
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: ONB
+      snapshot: ACCOUNT
+      kb: KB-SVC-02 §9
+      vol: H
+      q:
+      - [INV, "Is anything missing from my account application?"]
+      - [IFA, "Which documents are still outstanding for my client's application?"]
+      - [DIST, "Your team said the application is pending. What exactly do you still need?"]
+      e: [INV, "Why is my application still pending, do you need more documents from me?"]
+      a: "Our records show that application {account_ref} is pending the following item(s): {missing_documents}. Please send the outstanding item(s) to the fund servicing team through your usual secure channel. Once all documents are received in good order, the application is normally processed within 2 Business Days."
+    - id: AK-12
+      name: Expected timeline to account activation
+      boundary: AI_KB
+      risk: Low
+      team: ONB
+      kb: KB-SVC-02 §9
+      vol: M
+      q:
+      - [INV, "How long does it take to open an account?"]
+      - [IFA, "What is your standard turnaround for new account applications?"]
+      e: [INV, "Once I send my forms, how many days until I can invest?"]
+      a: "Applications are normally processed within 2 Business Days of receipt of complete documentation in good order. Applications that require enhanced due diligence may take up to 10 Business Days. You will receive a welcome letter with your account number once the account is active, after which you can place orders."
+    - id: AK-13
+      name: Application rejected – reason request
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §6
+      vol: L
+      q:
+      - [INV, "Why was my account application rejected?"]
+      - [IFA, "My client's application was declined without explanation. Can you tell us the reason?"]
+      e: [INV, "I got a letter saying you cannot accept my application. What is the reason?"]
+  - code: AK4
+    name: Account Maintenance
+    scenarios:
+    - id: AK-14
+      name: Change of registered address
+      boundary: AI_KB
+      risk: Medium
+      team: INVS
+      kb: KB-SVC-02 §10
+      vol: M
+      q:
+      - [INV, "I have moved house. How do I update my address?"]
+      - [IFA, "What does my client need to send to change his correspondence address?"]
+      e: [INV, "How can I change the address on my Northwind account?"]
+      a: "To change your registered address, please send a signed written instruction (signed by all holders for joint accounts) together with proof of your new address dated within the last 3 months. If you have moved to a different country, please also provide an updated FATCA/CRS self-certification. Address changes are processed within 3 Business Days of receipt."
+    - id: AK-15
+      name: Change of bank details for payments
+      boundary: HUMAN_OPS
+      risk: High
+      team: INVS
+      kb: KB-SVC-02 §11
+      vol: M
+      q:
+      - [INV, "Please change my bank account for redemption payments to my new DBS account."]
+      - [IFA, "My client wants his proceeds paid to a different bank account. Can you update it?"]
+      e: [INV, "I closed my old bank account, please update my payment details to the new one."]
+    - id: AK-16
+      name: Change of name documentation
+      boundary: AI_KB
+      risk: Low
+      team: INVS
+      kb: KB-SVC-02 §10
+      vol: L
+      q:
+      - [INV, "I recently got married and changed my surname. What do you need to update my account?"]
+      - [IFA, "What documents are needed for a change of name on the register?"]
+      e: [INV, "How do I update my name on my account after a legal name change?"]
+      a: "To update the name on your account, please send a signed instruction together with a certified copy of the supporting legal document (for example a marriage certificate or deed poll) and a certified copy of identification in the new name. Name changes are processed within 3 Business Days of receipt of complete documents."
+    - id: AK-17
+      name: Add or remove authorised signatory
+      boundary: HUMAN_OPS
+      risk: High
+      team: INVS
+      kb: KB-SVC-02 §10
+      vol: L
+      q:
+      - [DIST, "Please remove John Tan from the authorised signatory list for our corporate client."]
+      - [IFA, "My corporate client has appointed a new director who needs signing authority."]
+      e: [DIST, "We have an updated signatory list for the account. Please replace the existing one."]
+    - id: AK-18
+      name: Power of attorney registration
+      boundary: HUMAN_OPS
+      risk: High
+      team: INVS
+      kb: KB-SVC-02 §10
+      vol: L
+      q:
+      - [INV, "I want to register a power of attorney so my son can manage my account."]
+      - [IFA, "My client's daughter holds a lasting power of attorney. Can she give instructions?"]
+      e: [INV, "Please register the attached power of attorney on my account."]
+    - id: AK-19
+      name: Deceased investor and estate transmission
+      boundary: AI_KB
+      risk: High
+      team: INVS
+      kb: KB-SVC-02 §12
+      vol: L
+      q:
+      - [INV, "My father passed away and held Northwind funds. What do we need to do?"]
+      - [IFA, "What is the process for transferring a deceased client's holding to the beneficiaries?"]
+      e: [INV, "I am the executor of my mother's estate. How do I claim her fund holdings?"]
+      a: "Please accept our sincere condolences. To begin, please notify us in writing and provide a certified copy of the death certificate; dealing on the account will be suspended from receipt. To release or transfer the holding, we will require the grant of probate or letters of administration (or equivalent), identification for each executor or administrator, and written instructions signed by all of them. Our Investor Services team will guide you through each step."
+    - id: AK-20
+      name: Periodic KYC refresh request
+      boundary: AI_KB
+      risk: Medium
+      team: ONB
+      kb: KB-SVC-02 §13
+      vol: M
+      q:
+      - [INV, "I received a letter asking me to update my KYC documents. Why?"]
+      - [IFA, "How often do investors need to refresh their KYC documents?"]
+      e: [INV, "Why are you asking me to send my ID again when I already did this years ago?"]
+      a: "Regulations require us to keep investor identification and information up to date. We periodically refresh KYC records based on each account's risk rating: every year for higher-risk, every 3 years for medium-risk and every 5 years for lower-risk accounts. Please provide the documents listed in your letter by the date stated; otherwise dealing on the account may be restricted until they are received."
+
+- code: AM
+  name: AML / Sanctions Screening
+  l2:
+  - code: AM1
+    name: Screening Process
+    scenarios:
+    - id: AM-01
+      name: Why enhanced due diligence documents are requested
+      boundary: AI_KB
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §2
+      vol: M
+      q:
+      - [INV, "Why are you asking me for more documents than other fund houses?"]
+      - [IFA, "My client was asked for additional due diligence documents. Is this normal?"]
+      e: [INV, "Why do I have to provide extra information about my finances to invest?"]
+      a: "As a regulated fund servicing provider, we must carry out customer due diligence on every investor, and in some cases enhanced due diligence, under applicable anti-money laundering and counter-terrorist financing requirements. Requests for additional information are a standard part of these procedures and are made on a risk-based approach. We are unable to process the application until the requested information is received."
+    - id: AM-02
+      name: Accepted source of funds or wealth evidence
+      boundary: AI_KB
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §3
+      vol: M
+      q:
+      - [INV, "What documents can I provide as source of funds?"]
+      - [IFA, "What counts as acceptable source of wealth evidence for a high net worth client?"]
+      e: [IFA, "My client sold a property to fund the investment. What evidence of source of funds do you accept?"]
+      a: "Acceptable source of funds evidence includes recent bank statements (last 3 to 6 months) showing the funds, payslips, a sale and purchase agreement for an asset sold, inheritance documents, or audited company accounts showing dividends. For source of wealth, we accept evidence of how overall wealth was accumulated, such as employment history, business ownership documents or investment statements. Documents should be certified copies."
+    - id: AM-03
+      name: PEP declaration requirements
+      boundary: AI_KB
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §4
+      vol: L
+      q:
+      - [INV, "The form asks if I am a politically exposed person. What does that mean?"]
+      - [IFA, "My client is a former senior government official. Does that change the onboarding process?"]
+      e: [INV, "Do I need to declare that my brother is a member of parliament?"]
+      a: "A politically exposed person (PEP) is someone who holds or has held a prominent public function, such as a senior politician, senior government or judicial official, or senior executive of a state-owned enterprise, together with their immediate family members and close associates. PEP status does not prevent you from investing, but enhanced due diligence, including source of wealth evidence and senior approval, will be required. Please declare PEP status accurately on the application form."
+    - id: AM-04
+      name: General screening timeline
+      boundary: AI_KB
+      risk: Medium
+      team: AML
+      kb: KB-SVC-03 §5
+      vol: L
+      q:
+      - [IFA, "How long does AML screening usually take for a new investor?"]
+      - [DIST, "Is there a standard timeline for your due diligence checks?"]
+      e: [INV, "How long do your compliance checks normally take?"]
+      a: "Screening is completed as part of standard account opening, which is normally finished within 2 Business Days of receipt of complete documents. Where enhanced due diligence is required, the review may take up to 10 Business Days. We will contact you if further information is needed."
+  - code: AM2
+    name: Case-specific Screening Status
+    scenarios:
+    - id: AM-05
+      name: Account or transaction on hold pending review
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §6
+      vol: M
+      q:
+      - [INV, "Why is my subscription on hold? Is there a compliance issue?"]
+      - [IFA, "My client's account has been frozen. Is it under investigation?"]
+      e: [DIST, "Our client's trade has been pending for a week. Is compliance reviewing it?"]
+    - id: AM-06
+      name: Request for screening result or flag reason
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §6
+      vol: L
+      q:
+      - [INV, "Was my name flagged on a watchlist? Tell me the result of your screening."]
+      - [IFA, "Can you share why my client was flagged during screening?"]
+      e: [INV, "What did your background check find about me?"]
+    - id: AM-07
+      name: Sanctions name match clearance
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §6
+      vol: L
+      q:
+      - [DIST, "Our client has a similar name to a sanctioned person. Has the false positive been cleared?"]
+      - [IFA, "Is the sanctions name match on my client's account resolved?"]
+      e: [DIST, "Can you confirm the sanctions hit on our client was a false positive?"]
+    - id: AM-08
+      name: Redemption blocked due to AML review
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §6
+      vol: L
+      q:
+      - [INV, "Why can't I redeem my units? Is my account blocked by compliance?"]
+      - [IFA, "My client's redemption was not paid. Is it held by AML?"]
+      e: [INV, "Release my redemption now. Why is compliance holding my money?"]
+  - code: AM3
+    name: Ongoing Monitoring
+    scenarios:
+    - id: AM-09
+      name: Periodic review documentation request
+      boundary: AI_KB
+      risk: Medium
+      team: AML
+      kb: KB-SVC-03 §8
+      vol: L
+      q:
+      - [INV, "Your compliance team has asked me to complete a periodic review form. Is this legitimate?"]
+      - [IFA, "What happens if my client doesn't respond to the periodic review request?"]
+      e: [INV, "I got an email asking me to update my due diligence information. What should I do?"]
+      a: "Periodic reviews are a routine part of our ongoing due diligence obligations. Genuine requests come from the fund servicing team's official channels and will never ask for passwords or one-time codes. Please return the requested information by the stated deadline; if it is not received, dealing on the account may be restricted until the review is complete. If you are unsure whether a request is genuine, please contact us using the details on our website."
+    - id: AM-10
+      name: High-risk jurisdiction investor eligibility
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §6
+      vol: L
+      q:
+      - [DIST, "Can we onboard an investor resident in a FATF high-risk jurisdiction?"]
+      - [IFA, "My client lives in a sanctioned country. Can he still invest?"]
+      e: [DIST, "Is an investor from a grey-listed country eligible to open an account?"]
+    - id: AM-11
+      name: Third-party payment acceptance policy
+      boundary: AI_KB
+      risk: High
+      team: AML
+      kb: KB-SVC-03 §7
+      vol: M
+      q:
+      - [INV, "Can my company pay for my personal subscription?"]
+      - [IFA, "Can a client's parent send the subscription money on his behalf?"]
+      e: [INV, "Can my brother transfer the money for my investment from his bank account?"]
+      a: "Subscription monies must be paid from a bank account held in the name of the registered investor (or one of the joint holders). Third-party payments are not accepted, and any payment received from a third party will be returned to the remitting account. Redemption and distribution proceeds are likewise paid only to a bank account in the investor's name."
+    - id: AM-12
+      name: Cash or third-party payment rejection explanation
+      boundary: AI_KB
+      risk: Medium
+      team: AML
+      kb: KB-SVC-03 §7
+      vol: L
+      q:
+      - [INV, "Why was my payment returned? I paid from my joint account with my sister."]
+      - [IFA, "Can my client pay in cash at a bank branch?"]
+      e: [INV, "Why did you send my subscription payment back to the bank?"]
+      a: "Payments are returned when the remitting account is not in the name of the registered investor, when the payment is made in cash, or when the payment cannot be matched to a valid order. A payment from a joint bank account is accepted only if the investor is one of the named account holders and this is clear on the remittance. Cash and cash-equivalent payments are not accepted."
+  - code: AM4
+    name: Distributor Reliance
+    scenarios:
+    - id: AM-13
+      name: Distributor reliance and introducer certificate
+      boundary: AI_KB
+      risk: Medium
+      team: AML
+      kb: KB-SVC-03 §9
+      vol: L
+      q:
+      - [DIST, "Can you rely on our KYC instead of collecting documents from each client?"]
+      - [DIST, "What should be included in an introducer certificate?"]
+      e: [DIST, "Do we need to send copies of client ID documents if we provide a reliance letter?"]
+      a: "Where a distributor is regulated for AML/CFT purposes in an equivalent jurisdiction, the fund servicing team may rely on the distributor's customer due diligence under a signed reliance agreement. The distributor provides an introducer certificate for each investor confirming identity verification has been completed, and must supply copies of the underlying documents promptly on request. Reliance does not remove the fund servicing team's own screening obligations."
+    - id: AM-14
+      name: Distributor AML due diligence questionnaire
+      boundary: HUMAN_SPECIALIST
+      risk: Medium
+      team: AML
+      kb: KB-SVC-03 §9
+      vol: L
+      q:
+      - [DIST, "Please complete our annual AML due diligence questionnaire for the fund servicing provider."]
+      - [DIST, "Can you send us a copy of your AML/CFT policy?"]
+      e: [DIST, "We need the fund servicing provider's latest Wolfsberg questionnaire for our vendor review."]
+
+- code: DL
+  name: Dealing – Subscription, Redemption & Switch
+  l2:
+  - code: DL1
+    name: Order Placement Rules
+    scenarios:
+    - id: DL-01
+      name: How to submit a subscription
+      boundary: AI_KB
+      risk: Low
+      team: DEAL
+      kb: KB-SVC-04 §2
+      vol: M
+      q:
+      - [INV, "How can I buy more units in my existing fund?"]
+      - [IFA, "What channels can my clients use to submit subscription orders?"]
+      e: [INV, "What is the process for making an additional investment?"]
+      a: "Subscriptions can be submitted through your distributor or adviser, through the Northwind investor portal, or by sending a signed subscription form to the fund servicing team. Distributors may also deal electronically via SWIFT or Calastone. Orders must be received before the fund's cut-off time on a Dealing Day to be dealt at that day's NAV, and subscription monies must be received by the settlement date."
+    - id: DL-02
+      name: How to submit a redemption
+      boundary: AI_KB
+      risk: Low
+      team: DEAL
+      kb: KB-SVC-04 §2
+      vol: M
+      q:
+      - [INV, "How do I sell my units?"]
+      - [IFA, "What is the process for my client to redeem part of her holding?"]
+      e: [INV, "I want to cash out some of my investment. How do I do that?"]
+      a: "Redemptions can be placed through your distributor or adviser, through the investor portal, or by sending a signed redemption instruction to the fund servicing team stating your account number, the fund and share class, and the number of shares or amount to redeem. Proceeds are paid to the bank account registered in your name. Partial redemptions must leave at least the minimum holding in the share class."
+    - id: DL-03
+      name: How to switch between funds
+      boundary: AI_KB
+      risk: Low
+      team: DEAL
+      kb: KB-SVC-04 §2
+      vol: M
+      q:
+      - [INV, "Can I switch from the Global Equity Fund to the Money Market Fund?"]
+      - [IFA, "How are switches between funds with different cut-off times processed?"]
+      e: [INV, "How do I move my money from one Northwind fund to another?"]
+      a: "A switch is processed as a redemption from the original fund and a subscription into the new fund. Where both funds have the same cut-off, both legs are dealt on the same Dealing Day. Where the cut-offs differ, the subscription leg is dealt on the Dealing Day on which the redemption price is determined, provided the new fund's cut-off has not passed; otherwise on the next Dealing Day. A switching fee of up to 1.00% may apply."
+    - id: DL-04
+      name: Forward pricing – which NAV applies
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §3
+      vol: H
+      q:
+      - [INV, "If I place my order today, what price will I get?"]
+      - [IFA, "Why can't you tell me the exact price when I submit the order?"]
+      - [DIST, "Is dealing on a forward or historic pricing basis?"]
+      e: [INV, "Will I buy at today's published price or tomorrow's?"]
+      a: "All Northwind funds deal on a forward pricing basis. Orders received before the cut-off on a Dealing Day are dealt at the NAV calculated at that day's valuation point, which is not yet known when the order is placed. Orders received after the cut-off are dealt at the next Dealing Day's NAV. The price applied is shown on your contract note."
+    - id: DL-05
+      name: Late order treatment
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §4
+      vol: H
+      q:
+      - [IFA, "We sent the order five minutes after cut-off. Can you still process it at today's price?"]
+      - [DIST, "What happens to orders received after the dealing cut-off?"]
+      - [INV, "I submitted my redemption late in the evening. When will it be processed?"]
+      e: [IFA, "My client's order missed the cut-off by two minutes due to a system issue. Can you make an exception?"]
+      a: "Orders received after the cut-off time are dealt at the NAV of the next Dealing Day. To protect all investors, exceptions are not made for late orders; late trading is prohibited under the Prospectus. If you believe an order was received before the cut-off but recorded late due to a fund servicing system issue, please provide evidence of the transmission time so that it can be investigated."
+    - id: DL-06
+      name: Faxed or emailed instructions and originals
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §5
+      vol: M
+      q:
+      - [INV, "Can I email a scanned redemption form instead of posting the original?"]
+      - [IFA, "Do you accept faxed subscription instructions?"]
+      e: [INV, "Is a PDF copy of my signed instruction enough or do I need to send the original?"]
+      a: "Signed instructions sent by fax or as a scanned email attachment are accepted for dealing if a fax/email indemnity is held on the account. Without an indemnity, the original signed instruction must be received before the order can be dealt. Redemption proceeds are only paid once all required original documents are received, and only to the registered bank account."
+    - id: DL-07
+      name: Regular savings plan rules
+      boundary: AI_KB
+      risk: Low
+      team: DEAL
+      kb: KB-SVC-04 §6
+      vol: L
+      q:
+      - [INV, "Can I set up a monthly investment plan?"]
+      - [IFA, "What is the minimum monthly amount for a regular savings plan?"]
+      e: [INV, "How does the monthly savings plan work and when is the money taken?"]
+      a: "Regular savings plans are available for Class A shares with a minimum of USD 100 (or SGD 100 for SGD classes) per month. Contributions are collected by direct debit on the 15th of each month, or the next Business Day, and invested at that day's NAV. Plans can be changed or stopped with at least 10 Business Days' written notice."
+    - id: DL-08
+      name: Minimum holding and partial redemptions
+      boundary: AI_KB
+      risk: Low
+      team: DEAL
+      kb: KB-SVC-04 §7
+      vol: M
+      q:
+      - [INV, "Can I redeem part of my holding or do I have to sell everything?"]
+      - [IFA, "What is the minimum holding after a partial redemption?"]
+      e: [INV, "If I sell some units, what is the minimum balance I must keep?"]
+      a: "Partial redemptions are allowed provided the remaining holding is at least the minimum holding for the share class: USD 1,000 (SGD 1,000) for Class A and USD 1,000,000 for Class I. If a redemption would leave less than the minimum holding, the fund servicing team may treat it as a request to redeem the entire holding."
+  - code: DL2
+    name: Order Status
+    scenarios:
+    - id: DL-09
+      name: Subscription order status
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: DEAL
+      snapshot: ORDER
+      kb: KB-SVC-04 §8
+      vol: H
+      q:
+      - [INV, "I placed a subscription on Monday. Has it been processed?"]
+      - [IFA, "Can you confirm the status of my client's subscription into the Global Equity Fund?"]
+      - [DIST, "Please check whether our subscription order has been dealt."]
+      e: [INV, "Has my purchase of the Multi-Asset Income Fund gone through yet?"]
+      a: "Our records show that subscription order {order_ref} into {fund_class} was received on {received_time} and dealt on {trade_date}. The current status is {order_status}. {units} shares were allotted for {amount}, with settlement due on {settlement_date}. The contract note is issued on the Business Day after the NAV is calculated."
+    - id: DL-10
+      name: Redemption order status
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: DEAL
+      snapshot: ORDER
+      kb: KB-SVC-04 §8
+      vol: H
+      q:
+      - [INV, "Has my redemption been processed?"]
+      - [IFA, "My client sold units last week. What's the status of the redemption?"]
+      - [DIST, "Please confirm whether our redemption order was executed at yesterday's NAV."]
+      e: [INV, "Did my sell order go through and when will I be paid?"]
+      a: "Our records show that redemption order {order_ref} from {fund_class} was received on {received_time} and dealt on {trade_date}. The current status is {order_status}; {units} shares were redeemed for {amount}. Proceeds are scheduled for payment on {settlement_date} to the bank account registered on the account."
+    - id: DL-11
+      name: Switch order status
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: DEAL
+      snapshot: ORDER
+      kb: KB-SVC-04 §8
+      vol: M
+      q:
+      - [INV, "Has my switch to the Money Market Fund been completed?"]
+      - [IFA, "The redemption leg of my client's switch is done but I don't see the new units. Can you check?"]
+      e: [INV, "What is the status of my fund switch?"]
+      a: "Our records show that switch order {order_ref} ({fund_class}) was received on {received_time} and dealt on {trade_date}. The current status is {order_status}. A switch is processed as a redemption and a subscription, and where the two funds have different cut-off times the subscription leg may be dealt on a different Dealing Day; a contract note is issued for each leg."
+    - id: DL-12
+      name: Contract note not received
+      boundary: AI_SNAPSHOT
+      risk: Low
+      team: DEAL
+      snapshot: ORDER
+      kb: KB-SVC-04 §8
+      vol: H
+      q:
+      - [INV, "I haven't received a contract note for my last purchase."]
+      - [IFA, "Can you resend the contract note for my client's redemption?"]
+      - [DIST, "We didn't get the MT515 confirmation for yesterday's order."]
+      e: [INV, "Where is my trade confirmation? I invested three days ago."]
+      a: "Our records show that order {order_ref} was dealt on {trade_date} with status {order_status}. Contract notes are issued on the Business Day after the NAV is calculated and are available on the investor portal; distributors receive them electronically (for example SWIFT MT515). If the order is confirmed and you still cannot locate the contract note, we can arrange a copy to be sent to the registered address or email."
+    - id: DL-13
+      name: Units allotted and price applied
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: DEAL
+      snapshot: ORDER
+      kb: KB-SVC-04 §3
+      vol: M
+      q:
+      - [INV, "How many units did I get and at what price?"]
+      - [IFA, "Can you confirm the NAV applied to my client's subscription?"]
+      e: [INV, "What price was my investment bought at?"]
+      a: "Our records show that order {order_ref} into {fund_class} was dealt on {trade_date}. {units} shares were allotted for a total of {amount}. Under forward pricing, the price applied is the NAV calculated for the Dealing Day on which the order was dealt; full details, including any charges, are shown on the contract note."
+  - code: DL3
+    name: Order Amendments
+    scenarios:
+    - id: DL-14
+      name: Cancel a pending order
+      boundary: HUMAN_OPS
+      risk: High
+      team: DEAL
+      kb: KB-SVC-04 §9
+      vol: M
+      q:
+      - [INV, "Please cancel the redemption I submitted this morning."]
+      - [IFA, "My client changed her mind. Can you cancel today's subscription before cut-off?"]
+      e: [DIST, "We sent a subscription in error. Please cancel it."]
+    - id: DL-15
+      name: Amend order amount or fund
+      boundary: HUMAN_OPS
+      risk: High
+      team: DEAL
+      kb: KB-SVC-04 §9
+      vol: L
+      q:
+      - [IFA, "The amount on my client's order should be USD 50,000, not USD 5,000. Please amend it."]
+      - [DIST, "We put the wrong share class on the order. Can you change it to A SGD-H?"]
+      e: [INV, "I made a typo in the amount of my order, can you correct it?"]
+    - id: DL-16
+      name: Duplicate order reported
+      boundary: HUMAN_OPS
+      risk: High
+      team: DEAL
+      kb: KB-SVC-04 §9
+      vol: L
+      q:
+      - [DIST, "It looks like our order was submitted twice through Calastone. Please reverse the duplicate."]
+      - [IFA, "My client was charged twice for the same subscription."]
+      e: [DIST, "The same order appears twice on our dealing report. Please investigate."]
+    - id: DL-17
+      name: Backdating or price correction request
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: DEAL
+      kb: KB-SVC-04 §10
+      vol: L
+      q:
+      - [IFA, "Can you process my client's order at last Friday's price? It was your error."]
+      - [DIST, "Please rebook this trade as-of the original trade date."]
+      e: [INV, "Your team processed my order a day late. I want it repriced at the correct date."]
+  - code: DL4
+    name: Transfers & Special Dealing
+    scenarios:
+    - id: DL-18
+      name: Transfer of ownership
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §11
+      vol: L
+      q:
+      - [INV, "Can I transfer my units to my daughter?"]
+      - [IFA, "What is needed to re-register shares from one investor to another?"]
+      e: [INV, "How do I gift my fund holding to a family member?"]
+      a: "Shares can be transferred to another investor using a signed stock transfer form completed by the transferor and transferee. The transferee must hold, or open, a Northwind account and pass full KYC and due diligence before the transfer is registered. Transfers are processed within 5 Business Days of receipt of complete documents. Transfers may have tax consequences, on which we cannot advise."
+    - id: DL-19
+      name: In-specie subscription or redemption
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: DEAL
+      kb: KB-SVC-04 §12
+      vol: L
+      q:
+      - [DIST, "Our institutional client wants to subscribe in-specie with a bond portfolio."]
+      - [IFA, "Is an in-kind redemption possible for a large holder?"]
+      e: [DIST, "Can we redeem our position in-specie instead of cash?"]
+    - id: DL-20
+      name: Dilution levy or swing pricing applied
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §13
+      vol: L
+      q:
+      - [INV, "Why is the price on my contract note different from the published NAV?"]
+      - [IFA, "Was a swing factor applied to yesterday's dealing price?"]
+      e: [INV, "My redemption price was lower than the NAV I saw. Why?"]
+      a: "The Northwind funds (except the USD Money Market Fund) apply partial swing pricing to protect existing investors from dilution. When net subscriptions or redemptions on a Dealing Day exceed 2% of the fund's NAV, the NAV is adjusted up (net inflows) or down (net outflows) by a swing factor, normally up to 1.5%. All deals on that day receive the swung price, which is the price shown on your contract note."
+    - id: DL-21
+      name: Redemption fee or short-term trading charge
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §13
+      vol: L
+      q:
+      - [INV, "Is there a fee if I sell my units after one month?"]
+      - [IFA, "Do any Northwind funds charge a redemption fee?"]
+      e: [INV, "Will I be charged for redeeming soon after I invested?"]
+      a: "There is no standard redemption charge on Class A or Class I shares. However, to deter market timing, the Board may apply a short-term trading fee of up to 2.00% of the redemption amount to shares redeemed within 30 calendar days of subscription. Any such fee is paid into the fund for the benefit of remaining investors and is shown on the contract note."
+    - id: DL-22
+      name: Large redemption and redemption gate
+      boundary: AI_KB
+      risk: Medium
+      team: DEAL
+      kb: KB-SVC-04 §14
+      vol: L
+      q:
+      - [IFA, "Is there any limit on how much can be redeemed from a fund on a single day?"]
+      - [DIST, "What happens if total redemptions exceed 10% of the fund?"]
+      e: [IFA, "My client wants to redeem a very large amount. Could the redemption be delayed?"]
+      a: "If total redemption requests on a Dealing Day exceed 10% of a fund's NAV, the Board may defer the excess. Requests are then scaled back pro rata and the deferred portion is carried forward to the next Dealing Day, with priority over later requests. Investors affected by a deferral are informed by the fund servicing team."

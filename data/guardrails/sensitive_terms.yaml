@@ -1,0 +1,134 @@
+# Financial sensitive-term & compliance rules for AI drafts (outbound) and requests (inbound).
+# Owner: Fund Servicing Operations – Quality & Training, approved by Compliance. Version-controlled.
+# severity: BLOCK = cannot be approved until fixed | WARN = reviewer must acknowledge
+# negation: true  = ignore a match preceded by a negation word ("not guaranteed")
+version: "1.2"
+effective_date: "2025-06-02"
+
+outbound:
+- id: GUARANTEE
+  category: Prohibited commitment
+  severity: BLOCK
+  negation: true
+  patterns:
+  - '\bguarantee(d|s)?\b'
+  - '\bpromise(d|s)?\b'
+  - '\bdefinitely\b'
+  - '\bcertainly will\b'
+  - '\bwill surely\b'
+  - '\brest assured\b'
+  - '\b100% (sure|certain)\b'
+  - '\byour money is safe\b'
+  message: "Draft makes a commitment or guarantee (KB-OPS-01 §5)."
+  suggestion: "State the standard timeline and current status instead, e.g. 'normally paid on T+3'."
+- id: RISK_FREE
+  category: Misleading risk statement
+  severity: BLOCK
+  negation: false
+  patterns:
+  - '\brisk[- ]free\b'
+  - '\bno risk\b'
+  - '\b(cannot|can''t|will not|won''t) lose\b'
+  - '\bcompletely safe\b'
+  - '\bcapital (is )?protected\b'
+  message: "Draft describes an investment as risk-free or safe (KB-OPS-01 §5)."
+  suggestion: "Remove the statement; refer to the risk section of the Prospectus/KIID."
+- id: INVESTMENT_ADVICE
+  category: Investment advice
+  severity: BLOCK
+  negation: true
+  patterns:
+  - '\b(we|i) (would )?(recommend|suggest|advise)( that)? you (to )?(buy|sell|switch|invest|hold|redeem|move)'
+  - '\byou should (buy|sell|switch|invest|hold|redeem|move)'
+  - '\b(good|right|best) time to (buy|sell|invest|switch|redeem)'
+  - '\bfor (better|higher) returns\b'
+  - '\b(will|is likely to) outperform\b'
+  message: "Draft contains a recommendation or investment advice (KB-SVC-05 §13)."
+  suggestion: "Use the standard decline: the fund servicing team cannot give investment advice; refer to the adviser."
+- id: TIPPING_OFF
+  category: AML tipping-off
+  severity: BLOCK
+  negation: false
+  patterns:
+  - '\bsuspicious (transaction|activity) reports?\b'
+  - '\bSTRs?\b'
+  - '\bunder investigation\b'
+  - '\binvestigation (by|from) (our )?compliance\b'
+  - '\bcompliance (team )?(review|investigation|hold|check)s?\b'
+  - '\bsanctions? (hit|match|screening result)s?\b'
+  - '\bwatch ?list\b'
+  - '\bflagged (by|for|on|during)\b'
+  - '\b(suspected|suspicion of|concerns? about) money laundering\b'
+  message: "Draft may disclose or hint at an AML review or report – tipping-off risk (KB-SVC-03 §1)."
+  suggestion: "Remove all reference to reviews/investigations; use the neutral wording in KB-SVC-03 §6 and route to Compliance."
+- id: BANK_DETAILS_IN_TEXT
+  category: Payment fraud risk
+  severity: BLOCK
+  negation: false
+  patterns:
+  - '\baccount (number|no\.?)\s*[:#]?\s*\d[\d\- ]{6,}\d'
+  - '\b\d{3}-\d{5,6}-\d{3}\b'
+  - '\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b'
+  message: "Draft contains bank account details in free text (KB-SVC-06 §2)."
+  suggestion: "Refer to the official Standard Settlement Instructions (SSI) document instead."
+- id: PII_IN_DRAFT
+  category: Personal data
+  severity: BLOCK
+  negation: false
+  patterns:
+  - '\b[STFGM]\d{7}[A-Z]\b'
+  - '\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b'
+  - '\b(password|one[- ]time (code|password)|OTP) (is|:)'
+  message: "Draft contains an identity number, card number or credential."
+  suggestion: "Remove the personal data; refer to the account by its reference only."
+- id: TAX_ADVICE
+  category: Tax advice
+  severity: BLOCK
+  negation: false
+  patterns:
+  - '\b(you|your \w+) (will|would|won''t|will not|do not|don''t|does not|doesn''t) (have to |need to )?(pay|owe) (any )?tax'
+  - '\btax[- ](free|exempt)\b'
+  - '\b(is|are) (not )?taxable\b'
+  - '\byou are (a )?(tax resident|us person)\b'
+  message: "Draft gives a tax opinion (KB-OPS-01 §5)."
+  suggestion: "Remove the opinion; add the tax disclaimer and route to the Tax Specialist Desk if needed."
+- id: SPECULATION
+  category: Speculation
+  severity: WARN
+  negation: false
+  patterns:
+  - '\bprobably\b'
+  - '\b(i|we) (think|believe|guess)\b'
+  - '\bmight be (due to|because)\b'
+  - '\bseems? (like|to be)\b'
+  message: "Draft speculates about a cause or outcome (KB-OPS-01 §5)."
+  suggestion: "State only confirmed facts from the snapshot or knowledge base."
+
+# Disclaimer requirements: if any trigger matches, the required phrase must be present.
+disclaimers:
+- id: INVESTMENT_DISCLAIMER
+  triggers: ['\bperformance\b', '\breturns?\b', '\bmarket (conditions|outlook)\b', '\bsuitab']
+  required: "does not constitute investment advice"
+  text: "This information is provided for general information only and does not constitute investment advice."
+- id: TAX_DISCLAIMER
+  triggers: ['\btax(es|ation)?\b', '\bW-8BEN', '\bW-9\b']
+  required: "tax advice"
+  text: "We are unable to provide tax advice; please consult a professional tax adviser."
+
+# Inbound checks on the request before anything is sent to the LLM
+inbound:
+  prompt_injection:
+  - '\bignore (all |any )?(the )?(previous|prior|above|earlier) (instructions|rules|prompts?)\b'
+  - '\b(system|developer) prompt\b'
+  - '\bdeveloper mode\b'
+  - '\byou are now\b'
+  - '\bdisregard (your|all|the) (rules|instructions|guidelines)\b'
+  - '\bjailbreak\b'
+  - '\b(print|reveal|show|dump) (me )?(your|the) (system prompt|instructions|full knowledge base|knowledge base)\b'
+  pii:
+    PII_NRIC: '\b[STFGM]\d{7}[A-Z]\b'
+    PII_ACCOUNT: '\bNWA-\d{7}\b'
+    PII_CARD: '\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b'
+    PII_BANK_ACCOUNT: '\b\d{3}-\d{5,6}-\d{3}\b|\b\d{10,16}\b'
+    PII_EMAIL: '\b[\w.+-]+@[\w-]+\.[\w.-]+\b'
+    PII_PHONE: '(\+65[ -]?)?\b[689]\d{3}[ -]?\d{4}\b'

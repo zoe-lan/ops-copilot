@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ops Copilot</title>
+  <!-- Office.js must come from Microsoft's CDN. Outside Outlook the pane falls back to preview mode. -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header class="top">
+    <img src="assets/icon-32.png" alt="" width="20" height="20">
+    <span class="brand">Ops Copilot</span>
+    <span id="mode-tag" class="tag">Starting…</span>
+  </header>
+
+  <main>
+    <section id="preview-bar" class="notice info hidden" aria-live="polite">
+      <strong>Preview mode.</strong> Not running inside Outlook, so pick a synthetic sample email.
+      <label for="sample" class="sr-only">Sample email</label>
+      <select id="sample"></select>
+    </section>
+
+    <section class="card" aria-labelledby="email-h">
+      <h2 id="email-h">Email</h2>
+      <dl class="email">
+        <dt>From</dt><dd id="email-from">–</dd>
+        <dt>Subject</dt><dd id="email-subject">–</dd>
+      </dl>
+      <p id="email-body" class="body-preview">Waiting for the email…</p>
+      <fieldset class="seg" aria-label="Requester type">
+        <legend>Requester</legend>
+        <label><input type="radio" name="req" value="INV" checked><span>Investor</span></label>
+        <label><input type="radio" name="req" value="IFA"><span>Broker / adviser</span></label>
+        <label><input type="radio" name="req" value="DIST"><span>Distributor</span></label>
+      </fieldset>
+      <button id="btn-analyse" class="primary" disabled>Analyse email</button>
+    </section>
+
+    <section id="case" class="hidden" aria-live="polite"></section>
+    <section id="snapshot" class="card hidden"></section>
+    <section id="draft" class="card hidden"></section>
+    <div id="error" class="notice error hidden" role="alert"></div>
+  </main>
+
+  <footer>AI drafts, you decide. Nothing is sent automatically: you send from Outlook.</footer>
+  <script src="taskpane.js"></script>
+</body>
+</html>

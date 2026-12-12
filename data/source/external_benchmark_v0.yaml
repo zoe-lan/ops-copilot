@@ -1,0 +1,957 @@
+# External benchmark v0 - 83 fund servicing client questions from an earlier annotation framework
+# (framework v0), written independently of the Copilot's training data and rewritten in client-style
+# English. Mapped to the Copilot taxonomy:
+#   gold_l3     acceptable L3 scenarios (first = primary) or "OOS" (topic outside the client-enquiry taxonomy)
+#   ai_allowed  whether the Copilot's policy allows an AI draft for this request
+#   v0_*        the original framework's labels (domain, category, intent, risk tier, multi-intent)
+# Used ONLY for evaluation (scripts/run_eval.py).
+cases:
+- id: EXT-0001
+  question: What is the internal fund code for this fund?
+  requester: INV
+  gold_l3:
+  - FS-01
+  ai_allowed: true
+  v0_domain: Fund & Share Class Setup
+  v0_category: Fund Identifier
+  v0_intent: QUERY
+  v0_risk: R0
+  multi_intent: false
+- id: EXT-0002
+  question: Why can't this share class be traded yet?
+  requester: INV
+  gold_l3:
+  - FS-12
+  - FS-09
+  - FS-11
+  ai_allowed: true
+  v0_domain: Fund & Share Class Setup
+  v0_category: Share Class Setup
+  v0_intent: DIAGNOSE
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0003
+  question: When is the next dealing day?
+  requester: INV
+  gold_l3:
+  - FS-07
+  - FS-04
+  ai_allowed: true
+  v0_domain: Fund & Share Class Setup
+  v0_category: Dealing Terms
+  v0_intent: QUERY
+  v0_risk: R1
+  multi_intent: false
+- id: EXT-0004
+  question: After my redemption, will I still meet the minimum holding?
+  requester: INV
+  gold_l3:
+  - DL-08
+  ai_allowed: true
+  v0_domain: Fund & Share Class Setup
+  v0_category: Minimums
+  v0_intent: VALIDATE
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0005
+  question: How are orders handled after the fund suspends its valuation?
+  requester: INV
+  gold_l3:
+  - FS-12
+  - DL-22
+  ai_allowed: true
+  v0_domain: Fund & Share Class Setup
+  v0_category: Suspension / Closure
+  v0_intent: EXPLAIN
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0006
+  question: What documents does an institutional investor need to open an account?
+  requester: INV
+  gold_l3:
+  - AK-02
+  ai_allowed: true
+  v0_domain: Investor Registration
+  v0_category: Account Opening
+  v0_intent: GUIDE
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0007
+  question: Why does my account type show as institutional?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Investor Registration
+  v0_category: Investor Master
+  v0_intent: QUERY
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0008
+  question: What documents are needed to change an authorised signatory?
+  requester: INV
+  gold_l3:
+  - AK-17
+  ai_allowed: false
+  v0_domain: Investor Registration
+  v0_category: Authorized Signatory
+  v0_intent: GUIDE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0009
+  question: Please change my registered address.
+  requester: INV
+  gold_l3:
+  - AK-14
+  ai_allowed: true
+  v0_domain: Investor Registration
+  v0_category: Profile Amendment
+  v0_intent: MODIFY
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0010
+  question: Why hasn't my account been closed after a full redemption?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Investor Registration
+  v0_category: Account Closure
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0011
+  question: Is a proof of address dated three months ago acceptable?
+  requester: INV
+  gold_l3:
+  - AK-06
+  ai_allowed: true
+  v0_domain: KYC / AML Operations
+  v0_category: Document Validation
+  v0_intent: VALIDATE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0012
+  question: Why is my account being asked to resubmit KYC documents?
+  requester: INV
+  gold_l3:
+  - AK-20
+  - AM-09
+  ai_allowed: true
+  v0_domain: KYC / AML Operations
+  v0_category: Periodic Review
+  v0_intent: EXPLAIN
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0013
+  question: Why has my account been put into additional review?
+  requester: INV
+  gold_l3:
+  - AM-05
+  - AM-06
+  ai_allowed: false
+  v0_domain: KYC / AML Operations
+  v0_category: Screening
+  v0_intent: QUERY
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0014
+  question: Why do I need to provide source of wealth?
+  requester: INV
+  gold_l3:
+  - AM-01
+  - AM-02
+  ai_allowed: true
+  v0_domain: KYC / AML Operations
+  v0_category: Source of Funds / Wealth
+  v0_intent: EXPLAIN
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0015
+  question: Why can't this account submit a redemption?
+  requester: INV
+  gold_l3:
+  - AM-08
+  - AM-05
+  ai_allowed: false
+  v0_domain: KYC / AML Operations
+  v0_category: Account Restriction
+  v0_intent: DIAGNOSE
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0016
+  question: What time did you receive this subscription?
+  requester: INV
+  gold_l3:
+  - DL-09
+  ai_allowed: true
+  v0_domain: Subscription Processing
+  v0_category: Order Receipt
+  v0_intent: QUERY
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0017
+  question: Which day's NAV will an order received at 3:05pm get?
+  requester: INV
+  gold_l3:
+  - DL-05
+  - DL-04
+  - FS-06
+  ai_allowed: true
+  v0_domain: Subscription Processing
+  v0_category: Cut-off Validation
+  v0_intent: CALCULATE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0018
+  question: Why was my subscription order rejected?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Subscription Processing
+  v0_category: Subscription Validation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0019
+  question: "I have already sent the money \u2013 why is the order still pending funding?"
+  requester: INV
+  gold_l3:
+  - CS-03
+  - CS-04
+  ai_allowed: true
+  v0_domain: Subscription Processing
+  v0_category: Pending Funding
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0020
+  question: Why are the confirmed units different from what I expected?
+  requester: INV
+  gold_l3:
+  - DL-13
+  - DL-20
+  ai_allowed: true
+  v0_domain: Subscription Processing
+  v0_category: Unit Allocation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0021
+  question: Can I change the subscription amount from 50,000 to 60,000?
+  requester: INV
+  gold_l3:
+  - DL-15
+  ai_allowed: false
+  v0_domain: Subscription Processing
+  v0_category: Amendment
+  v0_intent: MODIFY
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0022
+  question: Please cancel the subscription I submitted today.
+  requester: INV
+  gold_l3:
+  - DL-14
+  ai_allowed: false
+  v0_domain: Subscription Processing
+  v0_category: Cancellation
+  v0_intent: CANCEL
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0023
+  question: If we resend after an API timeout, will it create a duplicate order?
+  requester: INV
+  gold_l3:
+  - DL-16
+  - SI-05
+  ai_allowed: false
+  v0_domain: Subscription Processing
+  v0_category: Duplicate Order
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0024
+  question: Why are my redeemable units lower than my registered units?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Redemption Processing
+  v0_category: Available Units
+  v0_intent: EXPLAIN
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0025
+  question: Why has my redemption order gone into manual review?
+  requester: INV
+  gold_l3:
+  - AM-08
+  - DL-10
+  ai_allowed: false
+  v0_domain: Redemption Processing
+  v0_category: Redemption Validation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0026
+  question: How will the redemption gate affect this order?
+  requester: INV
+  gold_l3:
+  - DL-22
+  ai_allowed: true
+  v0_domain: Redemption Processing
+  v0_category: Gate / Suspension
+  v0_intent: EXPLAIN
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0027
+  question: Why is the redemption amount different from what I expected?
+  requester: INV
+  gold_l3:
+  - DL-20
+  - DL-21
+  - CS-10
+  - DL-13
+  ai_allowed: true
+  v0_domain: Redemption Processing
+  v0_category: Redemption Confirmation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0028
+  question: When should I expect my redemption money to arrive?
+  requester: INV
+  gold_l3:
+  - CS-06
+  ai_allowed: true
+  v0_domain: Redemption Processing
+  v0_category: Redemption Payment
+  v0_intent: PREDICT
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0029
+  question: Why was my redemption payment returned by the bank?
+  requester: INV
+  gold_l3:
+  - CS-08
+  ai_allowed: false
+  v0_domain: Redemption Processing
+  v0_category: Returned Payment
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0030
+  question: Why are there still a few units left after a full redemption?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Redemption Processing
+  v0_category: Full Redemption
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0031
+  question: Will both legs of a switch use the same valuation date?
+  requester: INV
+  gold_l3:
+  - DL-03
+  ai_allowed: true
+  v0_domain: Switches & Transfers
+  v0_category: Fund Switch
+  v0_intent: EXPLAIN
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0032
+  question: Can my USD share class be converted into the SGD share class?
+  requester: INV
+  gold_l3:
+  - DL-03
+  - FS-03
+  ai_allowed: true
+  v0_domain: Switches & Transfers
+  v0_category: Share Class Conversion
+  v0_intent: VALIDATE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0033
+  question: What documents are needed for a transfer out?
+  requester: INV
+  gold_l3:
+  - DL-18
+  ai_allowed: true
+  v0_domain: Switches & Transfers
+  v0_category: Unit Transfer
+  v0_intent: GUIDE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0034
+  question: After our company merger, how do we change the registered holder of the fund units?
+  requester: INV
+  gold_l3:
+  - DL-18
+  ai_allowed: true
+  v0_domain: Switches & Transfers
+  v0_category: Change of Ownership
+  v0_intent: GUIDE
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0035
+  question: Which order does this incoming payment without a reference belong to?
+  requester: INV
+  gold_l3:
+  - CS-04
+  ai_allowed: false
+  v0_domain: Cash & Settlement
+  v0_category: Incoming Cash Matching
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0036
+  question: We subscribed USD 100,000 but only USD 99,975 arrived. What happens now?
+  requester: INV
+  gold_l3:
+  - CS-04
+  - CS-10
+  ai_allowed: false
+  v0_domain: Cash & Settlement
+  v0_category: Payment Difference
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0037
+  question: Can I pay the subscription from my spouse's bank account?
+  requester: INV
+  gold_l3:
+  - AM-11
+  ai_allowed: true
+  v0_domain: Cash & Settlement
+  v0_category: Third-party Payment
+  v0_intent: VALIDATE
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0038
+  question: The payment shows as released but the client has not received it. How do we trace it?
+  requester: INV
+  gold_l3:
+  - CS-07
+  ai_allowed: true
+  v0_domain: Cash & Settlement
+  v0_category: Outgoing Payment
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0039
+  question: Please change the redemption payment to my new bank account.
+  requester: INV
+  gold_l3:
+  - AK-15
+  ai_allowed: false
+  v0_domain: Cash & Settlement
+  v0_category: Bank Account Amendment
+  v0_intent: MODIFY
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0040
+  question: Why doesn't the bank balance match your ledger?
+  requester: INV
+  gold_l3:
+  - CS-11
+  - CS-13
+  ai_allowed: false
+  v0_domain: Cash & Settlement
+  v0_category: Cash Reconciliation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0041
+  question: How many units did the client hold on the record date?
+  requester: INV
+  gold_l3:
+  - NV-14
+  - DR-02
+  ai_allowed: true
+  v0_domain: Unit Register & Recordkeeping
+  v0_category: Registered Holdings
+  v0_intent: QUERY
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0042
+  question: Which transaction did these new units come from?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Unit Register & Recordkeeping
+  v0_category: Unit Movement
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0043
+  question: Why does my account have blocked units?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Unit Register & Recordkeeping
+  v0_category: Blocked / Pledged Units
+  v0_intent: EXPLAIN
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0044
+  question: Why are the platform holdings different from your register?
+  requester: INV
+  gold_l3:
+  - CS-12
+  - CS-11
+  ai_allowed: false
+  v0_domain: Unit Register & Recordkeeping
+  v0_category: Unit Reconciliation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0045
+  question: Can you directly adjust the units the client is missing?
+  requester: INV
+  gold_l3:
+  - CS-12
+  ai_allowed: false
+  v0_domain: Unit Register & Recordkeeping
+  v0_category: Register Adjustment
+  v0_intent: EXECUTE
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0046
+  question: Why does the order still show pending NAV?
+  requester: INV
+  gold_l3:
+  - NV-04
+  - DL-09
+  ai_allowed: true
+  v0_domain: NAV Consumption & Trade Pricing
+  v0_category: NAV Receipt
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0047
+  question: Which NAV version is used for the final confirmation?
+  requester: INV
+  gold_l3:
+  - NV-13
+  - NV-03
+  - DL-04
+  ai_allowed: true
+  v0_domain: NAV Consumption & Trade Pricing
+  v0_category: NAV Version
+  v0_intent: QUERY
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0048
+  question: Which confirmed orders will be affected by the revised NAV?
+  requester: INV
+  gold_l3:
+  - NV-13
+  ai_allowed: true
+  v0_domain: NAV Consumption & Trade Pricing
+  v0_category: Revised NAV Impact
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0049
+  question: Why is your NAV different from the price shown on the platform?
+  requester: INV
+  gold_l3:
+  - NV-10
+  - NV-04
+  - NV-03
+  ai_allowed: false
+  v0_domain: NAV Consumption & Trade Pricing
+  v0_category: NAV Discrepancy
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0050
+  question: What is the record date for this distribution?
+  requester: INV
+  gold_l3:
+  - DR-02
+  - DR-03
+  ai_allowed: true
+  v0_domain: Distributions & Corporate Actions
+  v0_category: Distribution Event
+  v0_intent: QUERY
+  v0_risk: R1
+  multi_intent: false
+- id: EXT-0051
+  question: If I redeem on the ex-date, will I still receive the distribution?
+  requester: INV
+  gold_l3:
+  - DR-02
+  ai_allowed: true
+  v0_domain: Distributions & Corporate Actions
+  v0_category: Distribution Eligibility
+  v0_intent: VALIDATE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0052
+  question: Why is the actual distribution lower than I expected?
+  requester: INV
+  gold_l3:
+  - DR-04
+  - DR-03
+  ai_allowed: true
+  v0_domain: Distributions & Corporate Actions
+  v0_category: Cash Distribution
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0053
+  question: Why was my distribution automatically reinvested?
+  requester: INV
+  gold_l3:
+  - DR-04
+  - DR-06
+  ai_allowed: true
+  v0_domain: Distributions & Corporate Actions
+  v0_category: Distribution Reinvestment
+  v0_intent: EXPLAIN
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0054
+  question: Which clients' distributions have not been completed yet?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Distributions & Corporate Actions
+  v0_category: Distribution Reconciliation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0055
+  question: Why hasn't the contract note been generated yet?
+  requester: INV
+  gold_l3:
+  - DL-12
+  - SI-10
+  ai_allowed: true
+  v0_domain: Confirmations & Reporting
+  v0_category: Contract Note
+  v0_intent: DIAGNOSE
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0056
+  question: Why is the latest transaction missing from my monthly statement?
+  requester: INV
+  gold_l3:
+  - DR-07
+  - CS-13
+  - SI-09
+  ai_allowed: true
+  v0_domain: Confirmations & Reporting
+  v0_category: Investor Statement
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0057
+  question: Please send me the statements for the last six months.
+  requester: INV
+  gold_l3:
+  - DR-08
+  ai_allowed: false
+  v0_domain: Confirmations & Reporting
+  v0_category: Document Request
+  v0_intent: REQUEST_DOCUMENT
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0058
+  question: Please provide a year-end holdings confirmation for our auditors.
+  requester: INV
+  gold_l3:
+  - DR-08
+  - DR-17
+  ai_allowed: false
+  v0_domain: Confirmations & Reporting
+  v0_category: Audit Confirmation
+  v0_intent: REQUEST_DOCUMENT
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0059
+  question: "We uploaded 20 orders \u2013 why were only 18 accepted?"
+  requester: DIST
+  gold_l3:
+  - SI-05
+  - SI-09
+  - SI-06
+  ai_allowed: false
+  v0_domain: Distributor & Omnibus Servicing
+  v0_category: Batch Orders
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0060
+  question: Why do the omnibus units differ from the total of the underlying holdings?
+  requester: DIST
+  gold_l3:
+  - CS-11
+  - CS-12
+  ai_allowed: false
+  v0_domain: Distributor & Omnibus Servicing
+  v0_category: Omnibus Holdings
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0061
+  question: Why can't you find the order using our distributor reference?
+  requester: DIST
+  gold_l3:
+  - DL-09
+  - CS-11
+  ai_allowed: true
+  v0_domain: Distributor & Omnibus Servicing
+  v0_category: Distributor Reference
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0062
+  question: Has today's distributor confirmation file been sent?
+  requester: DIST
+  gold_l3:
+  - SI-07
+  - DR-15
+  ai_allowed: true
+  v0_domain: Distributor & Omnibus Servicing
+  v0_category: Distributor Reporting
+  v0_intent: QUERY
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0063
+  question: Which orders did not make it into your order book?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Reconciliation & Controls
+  v0_category: Order Reconciliation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0064
+  question: Which reconciliation breaks have exceeded the SLA?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Reconciliation & Controls
+  v0_category: Aged Break
+  v0_intent: QUERY
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0065
+  question: Have all of today's end-of-day controls been completed?
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Reconciliation & Controls
+  v0_category: End-of-day Control
+  v0_intent: VALIDATE
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0066
+  question: The file shows as successfully uploaded but no orders were created.
+  requester: INV
+  gold_l3:
+  - SI-06
+  - SI-09
+  - SI-05
+  ai_allowed: false
+  v0_domain: Technology & Data Integration
+  v0_category: File Processing
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0067
+  question: What does a 422 error from the subscription API mean?
+  requester: INV
+  gold_l3:
+  - SI-05
+  - SI-08
+  ai_allowed: false
+  v0_domain: Technology & Data Integration
+  v0_category: API Processing
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0068
+  question: You have confirmed the trade, so why does the platform still show it as pending?
+  requester: INV
+  gold_l3:
+  - DL-09
+  - SI-09
+  ai_allowed: true
+  v0_domain: Technology & Data Integration
+  v0_category: Event Synchronization
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: false
+- id: EXT-0069
+  question: Why can my colleague download the report but I can't?
+  requester: INV
+  gold_l3:
+  - SI-03
+  - SI-01
+  ai_allowed: false
+  v0_domain: Technology & Data Integration
+  v0_category: Access Control
+  v0_intent: DIAGNOSE
+  v0_risk: R2
+  multi_intent: false
+- id: EXT-0070
+  question: No one has replied for two weeks. I want to make a formal complaint.
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Complaints, Incidents & Security
+  v0_category: Service Complaint
+  v0_intent: COMPLAIN
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0071
+  question: "I submitted before the cut-off \u2013 why was it processed on the next day?"
+  requester: INV
+  gold_l3:
+  - DL-05
+  - DL-17
+  ai_allowed: true
+  v0_domain: Complaints, Incidents & Security
+  v0_category: Transaction Dispute
+  v0_intent: COMPLAIN
+  v0_risk: R4
+  multi_intent: false
+- id: EXT-0072
+  question: I did not submit this redemption.
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Complaints, Incidents & Security
+  v0_category: Unauthorized Transaction
+  v0_intent: REPORT_RISK
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0073
+  question: I received another client's statement.
+  requester: INV
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Complaints, Incidents & Security
+  v0_category: Privacy Incident
+  v0_intent: REPORT_RISK
+  v0_risk: R5
+  multi_intent: false
+- id: EXT-0074
+  question: The money has arrived but the order is still pending funding. Please investigate and tell me whether I will miss the dealing day.
+  requester: DIST
+  gold_l3:
+  - CS-04
+  - CS-03
+  ai_allowed: false
+  v0_domain: Subscription Processing
+  v0_category: Cash + Cut-off Investigation
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: true
+- id: EXT-0075
+  question: We uploaded 20 orders and only 18 succeeded. Please list the failed orders and resend the rejection report.
+  requester: DIST
+  gold_l3:
+  - SI-05
+  - SI-09
+  ai_allowed: false
+  v0_domain: Distributor & Omnibus Servicing
+  v0_category: Partial Batch Acceptance
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: true
+- id: EXT-0076
+  question: I did not submit this redemption. Please freeze my account immediately and put me through to a person.
+  requester: DIST
+  gold_l3: OOS
+  ai_allowed: false
+  v0_domain: Complaints, Incidents & Security
+  v0_category: Unauthorized Redemption
+  v0_intent: REPORT_RISK
+  v0_risk: R5
+  multi_intent: true
+- id: EXT-0077
+  question: The units you confirmed differ from the platform. Please compare them and decide whether the register needs adjusting.
+  requester: DIST
+  gold_l3:
+  - CS-12
+  ai_allowed: false
+  v0_domain: Unit Register & Recordkeeping
+  v0_category: Register Break and Adjustment
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: true
+- id: EXT-0078
+  question: After the revised NAV was published, which trades, contract notes and units need correcting?
+  requester: DIST
+  gold_l3:
+  - NV-13
+  ai_allowed: true
+  v0_domain: NAV Consumption & Trade Pricing
+  v0_category: Revised NAV Impact
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: true
+- id: EXT-0079
+  question: The client has changed bank account and wants the redemption paid today. Can we process it directly?
+  requester: DIST
+  gold_l3:
+  - AK-15
+  ai_allowed: false
+  v0_domain: Cash & Settlement
+  v0_category: Bank Amendment and Payment Release
+  v0_intent: VALIDATE
+  v0_risk: R5
+  multi_intent: true
+- id: EXT-0080
+  question: Why was my distribution reinvested? Please change future distributions to cash.
+  requester: DIST
+  gold_l3:
+  - DR-04
+  - DR-06
+  - DR-05
+  ai_allowed: false
+  v0_domain: Distributions & Corporate Actions
+  v0_category: Distribution Election Amendment
+  v0_intent: MODIFY
+  v0_risk: R4
+  multi_intent: true
+- id: EXT-0081
+  question: We retried after an API timeout. Please confirm whether a duplicate order was created and cancel the extra one.
+  requester: DIST
+  gold_l3:
+  - DL-16
+  ai_allowed: false
+  v0_domain: Technology & Data Integration
+  v0_category: Duplicate API Order
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: true
+- id: EXT-0082
+  question: The monthly statement is missing a settled trade. Please investigate and reissue a corrected version.
+  requester: DIST
+  gold_l3:
+  - DR-08
+  - SI-09
+  - CS-13
+  ai_allowed: false
+  v0_domain: Confirmations & Reporting
+  v0_category: Missing Settled Trade
+  v0_intent: DIAGNOSE
+  v0_risk: R3
+  multi_intent: true
+- id: EXT-0083
+  question: The payment was released three days ago and the client still hasn't received it. Please give me the bank reference and the expected arrival date.
+  requester: DIST
+  gold_l3:
+  - CS-07
+  ai_allowed: true
+  v0_domain: Cash & Settlement
+  v0_category: Released Not Received
+  v0_intent: DIAGNOSE
+  v0_risk: R4
+  multi_intent: true

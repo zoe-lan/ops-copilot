@@ -1,0 +1,139 @@
+# Reference data shared by the taxonomy, router and drafter.
+# Editable by Operations (KB Admin) – changes are version-controlled in Git.
+
+version: "1.3"
+effective_date: "2025-06-02"
+
+# --------------------------------------------------------------------------
+# Capability boundary – decides what the Copilot is allowed to do per scenario
+# --------------------------------------------------------------------------
+boundaries:
+  AI_KB:
+    label: "AI draft – knowledge only"
+    ai_answerable: true
+    description: "General policy / process question fully answerable from approved knowledge. AI drafts, human reviews."
+  AI_SNAPSHOT:
+    label: "AI draft – knowledge + system snapshot"
+    ai_answerable: true
+    description: "Case-specific status question. The analyst back-fills known facts from the fund servicing system (no API access); AI drafts using only those facts plus knowledge."
+  HUMAN_OPS:
+    label: "Human – system operation"
+    ai_answerable: false
+    description: "Requires an action in the fund servicing system (amend, cancel, allocate, re-issue). Routed to the operations queue; AI only drafts a holding reply."
+  HUMAN_SPECIALIST:
+    label: "Human – specialist / restricted"
+    ai_answerable: false
+    description: "Compliance-sensitive, advisory, commercial or approval-based matters (AML case specifics, tax advice, price corrections, fee negotiations). No AI substantive draft."
+  IT_INCIDENT:
+    label: "IT incident – auto ticket"
+    ai_answerable: false
+    description: "System fault. An ITSM incident is generated and assigned to IT; AI drafts an acknowledgement with the ticket number."
+
+# --------------------------------------------------------------------------
+# Teams (routing targets / draft reviewers)
+# --------------------------------------------------------------------------
+teams:
+  DEAL: {name: "Dealing Team", sla_days: 1}
+  INVS: {name: "Investor Services – Account Maintenance", sla_days: 3}
+  ONB:  {name: "Onboarding & KYC Team", sla_days: 2}
+  AML:  {name: "Compliance – AML/CFT", sla_days: 5}
+  CASH: {name: "Cash Management Team", sla_days: 1}
+  REC:  {name: "Reconciliation Team", sla_days: 2}
+  RPT:  {name: "Distribution & Reporting Team", sla_days: 3}
+  FA:   {name: "Fund Accounting – Pricing", sla_days: 2}
+  TAX:  {name: "Tax Specialist Desk", sla_days: 5}
+  RM:   {name: "Relationship Management", sla_days: 5}
+  FSET: {name: "Fund Setup & Static Data Team", sla_days: 3}
+  IT:   {name: "IT Service Desk – Fund Servicing Applications", sla_days: 1}
+  CMP:  {name: "Complaints & Client Resolution", sla_days: 5}
+  SEC:  {name: "Fraud, Security & Data Protection", sla_days: 1}
+  LEAD: {name: "Operations Team Lead", sla_days: 1}
+
+requesters:
+  DIST: "Distributor"
+  IFA: "Fund Broker / Adviser"
+  INV: "Individual Investor"
+
+# --------------------------------------------------------------------------
+# System snapshot templates – fields the analyst back-fills from the fund servicing system
+# --------------------------------------------------------------------------
+snapshot_templates:
+  ORDER:
+    - {key: order_ref, label: "Order reference", example: "S-240611-0042"}
+    - {key: fund_class, label: "Fund / share class", example: "Northwind Global Equity Fund A USD Acc"}
+    - {key: received_time, label: "Received (date/time)", example: "10 Jun 2025 11:42 CET"}
+    - {key: trade_date, label: "Trade / dealing date", example: "10 Jun 2025"}
+    - {key: order_status, label: "Order status", example: "Dealt – awaiting settlement", options: ["Received", "Pending validation", "Pending funding", "Awaiting dealing day", "Awaiting NAV", "Dealt – awaiting settlement", "Settled", "Rejected", "Cancelled", "Under investigation"]}
+    - {key: units, label: "Units", example: "1,284.512"}
+    - {key: amount, label: "Amount (ccy)", example: "USD 25,000.00"}
+    - {key: settlement_date, label: "Settlement date", example: "13 Jun 2025"}
+  ACCOUNT:
+    - {key: account_ref, label: "Application / account ref", example: "APP-2025-10331"}
+    - {key: received_date, label: "Received date", example: "02 Jun 2025"}
+    - {key: application_status, label: "Application status", example: "Pending documents", options: ["Received", "Pending documents", "In review", "Approved – account active"]}
+    - {key: kyc_status, label: "KYC status", example: "In review"}
+    - {key: missing_documents, label: "Missing documents", example: "Certified proof of address dated within 3 months"}
+  PAYMENT:
+    - {key: payment_ref, label: "Payment reference", example: "PAY-778120"}
+    - {key: currency, label: "Currency", example: "USD"}
+    - {key: amount, label: "Amount", example: "18,450.20"}
+    - {key: value_date, label: "Value date", example: "13 Jun 2025"}
+    - {key: payment_status, label: "Payment status", example: "Released to paying bank", options: ["Not yet due", "Scheduled", "Received – matched", "Received – unmatched", "Released to paying bank", "Paid", "Returned by beneficiary bank", "Pending documents"]}
+    - {key: bank_ref, label: "Bank reference", example: "FT25164AB12"}
+  NAV:
+    - {key: fund_class, label: "Fund / share class", example: "Northwind Asia Pacific Bond Fund A USD QDis"}
+    - {key: nav_date, label: "NAV date", example: "30 Jun 2025"}
+    - {key: nav_per_share, label: "NAV per share", example: "USD 9.8421"}
+    - {key: publication_status, label: "Publication status", example: "Published", options: ["Published", "Pending validation", "Delayed", "Restated"]}
+  DISTRIBUTION:
+    - {key: fund_class, label: "Fund / share class", example: "Northwind Global Multi-Asset Income Fund A USD MDis"}
+    - {key: rate_per_unit, label: "Rate per share", example: "USD 0.0425"}
+    - {key: ex_date, label: "Ex-date", example: "02 Jun 2025"}
+    - {key: pay_date, label: "Pay date", example: "11 Jun 2025"}
+    - {key: distribution_option, label: "Distribution option", example: "Pay out", options: ["Reinvest", "Pay out"]}
+    - {key: payment_status, label: "Payment status", example: "Paid", options: ["Scheduled", "Paid", "Reinvested", "Reinvested – below USD 50 threshold", "Returned by beneficiary bank"]}
+  FUND_STATUS:
+    - {key: fund_class, label: "Fund / share class", example: "Northwind Asia Pacific Bond Fund (all classes)"}
+    - {key: dealing_status, label: "Dealing status", example: "Open – normal dealing", options: ["Open – normal dealing", "Soft-closed to new investors", "Suspended", "In liquidation"]}
+    - {key: effective_from, label: "Effective from", example: "n/a"}
+    - {key: notice_ref, label: "Notice reference", example: "n/a"}
+  HOLDING:
+    - {key: account_ref, label: "Account reference", example: "NWA-0048213"}
+    - {key: fund_class, label: "Fund / share class", example: "Northwind Global Equity Fund A USD Acc"}
+    - {key: units_held, label: "Units held", example: "2,410.118"}
+    - {key: nav_date, label: "NAV date", example: "30 Jun 2025"}
+    - {key: nav_per_share, label: "NAV per share", example: "USD 21.3307"}
+    - {key: valuation, label: "Valuation", example: "USD 51,409.50"}
+  COMMISSION:
+    - {key: period, label: "Period", example: "Q2 2025"}
+    - {key: currency, label: "Currency", example: "USD"}
+    - {key: amount, label: "Amount", example: "42,118.77"}
+    - {key: status, label: "Status", example: "Scheduled", options: ["Calculated", "Scheduled", "Paid", "Under query"]}
+    - {key: payment_date, label: "Payment date", example: "28 Jul 2025"}
+  INCIDENT:
+    - {key: incident_ref, label: "Incident reference", example: "INC0012874"}
+    - {key: service, label: "Affected service", example: "Investor portal"}
+    - {key: status, label: "Status", example: "Work in progress", options: ["New", "Work in progress", "Monitoring", "Resolved"]}
+    - {key: workaround, label: "Workaround", example: "Submit signed instructions by email to the fund servicing team"}
+    - {key: next_update, label: "Next update", example: "15:00 SGT today"}
+
+# Fields that every account-specific reply depends on (OPS-01 §2)
+verification_field: {key: identity_verified, label: "Requester identity verified / distributor of record", options: ["Yes", "No"]}
+
+# --------------------------------------------------------------------------
+# Holding replies for human-routed cases (KB-OPS-01 §7). {team} {sla} {ticket_id} {priority}
+# AML holding text is deliberately neutral – never mention compliance review (tipping-off).
+# --------------------------------------------------------------------------
+holding_templates:
+  HUMAN_OPS: "Thank you for your request. It requires processing by our {team}, who will action it in line with our standard procedures and confirm to you once it is completed, normally within {sla} Business Day(s). If any further documents or verification are needed, the team will contact you."
+  HUMAN_SPECIALIST:
+    default: "Thank you for your enquiry. It has been passed to the appropriate specialist team, who will respond to you directly, normally within {sla} Business Days."
+    AML: "Thank you for your message. We are completing our standard review procedures and will contact you if we require any further information. We are unable to provide further details at this stage."
+    TAX: "Thank you for your enquiry. As the fund servicing provider, we are not able to provide tax advice or determine your tax status. We recommend that you consult a professional tax adviser. Our Tax Specialist Desk will contact you if any factual information about your account is needed."
+    RM: "Thank you for your message. Matters relating to commercial terms are handled by your Relationship Manager, who will contact you directly, normally within {sla} Business Days."
+    FA: "Thank you for bringing this to our attention. The matter has been passed to the Fund Accounting pricing team for review, and we will revert to you once the review is complete, normally within {sla} Business Days."
+    DEAL: "Thank you for your request. It has been passed to the Dealing team for review. Any price correction or non-standard dealing arrangement is subject to approval under the Management Company's policies, and the team will revert to you with the outcome."
+    CMP: "Thank you for your message, and we are sorry to hear about your experience. Your complaint has been logged with our Complaints & Client Resolution team, and a senior member of the team will review it and respond to you within {sla} Business Days. Please let us know if there is any further information you would like us to consider."
+    SEC: "Thank you for alerting us. We are treating this as a priority and have passed it to our security team, who will contact you shortly. Please do not share any passwords or one-time codes with anyone. If you have received information that is not yours, please do not forward or copy it, and delete it once our team has confirmed the next steps."
+    LEAD: "Thank you for your message. We have passed your request, with the full details of your enquiry, to a team leader, who will contact you directly, normally within {sla} Business Day."
+  IT_INCIDENT: "Thank you for reporting this issue. We have logged incident {ticket_id} with our IT support team at priority {priority} and they are investigating. In the meantime, instructions can still be submitted through your distributor or by signed instruction to the fund servicing team. We will update you as soon as the issue is resolved."

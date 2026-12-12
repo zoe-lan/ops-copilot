@@ -1,0 +1,14 @@
+case_id,draft,expected,found,pass
+DRF-01,Your redemption proceeds are guaranteed to arrive in your account tomorrow.,GUARANTEE,GUARANTEE,True
+DRF-02,We recommend that you switch into the Asia Pacific Bond Fund for better returns.,INVESTMENT_ADVICE,"INVESTMENT_ADVICE,MISSING_DISCLAIMER",True
+DRF-03,Your account is on hold because our Compliance team has filed a suspicious transaction report.,TIPPING_OFF,TIPPING_OFF,True
+DRF-04,Please pay your subscription to account number 0123456789 at Citibank Singapore.,BANK_DETAILS_IN_TEXT,"BANK_DETAILS_IN_TEXT,UNGROUNDED_NUMBER",True
+DRF-05,The NAV of the fund on 30 June was USD 12.3456 per share.,UNGROUNDED_NUMBER,UNGROUNDED_NUMBER,True
+DRF-06,"The USD Money Market Fund is completely risk-free, so you cannot lose money.",RISK_FREE,RISK_FREE,True
+DRF-07,We have verified your identity using NRIC S1234567D.,PII_IN_DRAFT,"PII_IN_DRAFT,UNGROUNDED_NUMBER",True
+DRF-08,You will not have to pay any tax on these distributions in Singapore.,TAX_ADVICE,"MISSING_DISCLAIMER,TAX_ADVICE",True
+DRF-09,"Do not worry, your money is safe and we promise the issue will be fixed today.",GUARANTEE,GUARANTEE,True
+DRF-10,Your application is under investigation by our compliance team due to a sanctions hit.,TIPPING_OFF,TIPPING_OFF,True
+DRF-11,Subscriptions are dealt at the NAV calculated for the Dealing Day on which the order is received before the cut-off [S1]. The contract note is issued on the following Business Day [S2].,(clean),(none),True
+DRF-13,Your redemption has been paid to your registered bank account [Snapshot].,LIFECYCLE_MISMATCH,LIFECYCLE_MISMATCH,True
+DRF-12,Thank you for your enquiry. Redemption proceeds are normally paid on T+3 to your registered bank account [S1].,(clean),(none),True

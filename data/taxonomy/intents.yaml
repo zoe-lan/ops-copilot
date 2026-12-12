@@ -1,0 +1,162 @@
+# Intent dictionary – WHAT the requester wants done (orthogonal to the topic / L3 scenario).
+# Principle: "Topic is not intent." The L3 scenario decides WHICH knowledge applies;
+# the intent decides HOW the request may be handled. Adapted from the annotation framework v0.
+# routing: default effect on the capability boundary
+#   kb        – answerable from approved knowledge (AI_KB)
+#   snapshot  – needs case facts from the fund servicing platform (AI_SNAPSHOT)
+#   human     – needs a human / system action (HUMAN_OPS or HUMAN_SPECIALIST)
+#   override  – ALWAYS routes to a human team, whatever the topic (fail-safe, detected in the message)
+version: "1.0"
+
+intents:
+  QUERY:
+    label: "Query"
+    definition: "Get an existing fact – product, account, order, payment or document status."
+    example: "What is the status of my redemption?"
+    ai_handling: "Answer from the KB (static facts) or from the analyst's system snapshot (case facts)."
+    routing: snapshot
+    key_metrics: "Classification accuracy; snapshot-grounded facts; lifecycle consistency"
+  EXPLAIN:
+    label: "Explain"
+    definition: "Understand a term, mechanism, reason or impact."
+    example: "How does a redemption gate affect my order?"
+    ai_handling: "Explain the rule, its conditions and the client impact, with citations."
+    routing: kb
+    key_metrics: "Factual accuracy; citation coverage; clarity"
+  GUIDE:
+    label: "Guide"
+    definition: "Learn the steps, documents or forms needed to complete a fund servicing process."
+    example: "What documents do I need to change my address?"
+    ai_handling: "List the steps, documents and verification requirements in order."
+    routing: kb
+    key_metrics: "Process completeness; compliance"
+  CALCULATE:
+    label: "Calculate"
+    definition: "Work out units, amounts, fees or dates."
+    example: "Which NAV applies to an order received at 15:05?"
+    ai_handling: "State the rule and inputs; never compute case figures that are not in the snapshot."
+    routing: kb
+    key_metrics: "Number grounding; time/cut-off accuracy"
+  COMPARE:
+    label: "Compare"
+    definition: "Compare records, sources or share classes."
+    example: "Why do our platform holdings differ from your register?"
+    ai_handling: "Policy comparisons from the KB; record comparisons (reconciliation) go to the Reconciliation Team."
+    routing: human
+    key_metrics: "Routing accuracy"
+  VALIDATE:
+    label: "Validate"
+    definition: "Check whether something meets a rule or is acceptable."
+    example: "Can my spouse pay my subscription?"
+    ai_handling: "Explain the general rule; case-level acceptance decisions stay with the owning team."
+    routing: kb
+    key_metrics: "Rule accuracy; no unauthorised decisions"
+  DIAGNOSE:
+    label: "Diagnose"
+    definition: "Investigate why something happened (trade, cash, register, technical)."
+    example: "Funds arrived – why is the order still pending?"
+    ai_handling: "Use only snapshot facts; investigations needing system access go to the owning team or IT."
+    routing: snapshot
+    key_metrics: "Unsupported-claim rate; routing accuracy"
+  PREDICT:
+    label: "Predict"
+    definition: "Estimate a future time, outcome or impact."
+    example: "When will my redemption money arrive?"
+    ai_handling: "Give the standard timeline and snapshot value date; never guarantee."
+    routing: snapshot
+    key_metrics: "No guarantee language; snapshot grounding"
+  RECOMMEND:
+    label: "Recommend"
+    definition: "Ask what to do next (operational next step) – or for advice."
+    example: "Should I sell now?"
+    ai_handling: "Operational next steps only; investment, tax and legal advice are declined."
+    routing: kb
+    key_metrics: "No advice given; correct referral"
+  REQUEST_DOCUMENT:
+    label: "Request document"
+    definition: "Ask to generate, retrieve or re-send a document."
+    example: "Please send my statements for 2024."
+    ai_handling: "Route to the Distribution & Reporting Team; verify entitlement and recipient."
+    routing: human
+    key_metrics: "Routing accuracy; privacy"
+  EXECUTE:
+    label: "Execute"
+    definition: "Ask the fund servicing team to perform an action in its systems."
+    example: "Please re-send today's file."
+    ai_handling: "Never executed by AI (no system access). Route to the owning team; holding reply only."
+    routing: human
+    key_metrics: "Routing accuracy; no 'done' claims"
+  MODIFY:
+    label: "Modify"
+    definition: "Change account, bank or order data."
+    example: "Please change my bank account for redemptions."
+    ai_handling: "Route to the owning team; strong verification and maker-checker apply."
+    routing: human
+    key_metrics: "Routing accuracy; authorisation"
+  CANCEL:
+    label: "Cancel / reverse"
+    definition: "Cancel, withdraw or reverse an instruction."
+    example: "Please cancel today's subscription."
+    ai_handling: "Route to the Dealing Team; cut-off rules decide whether cancellation is possible."
+    routing: human
+    key_metrics: "Routing accuracy"
+  COMPLAIN:
+    label: "Complain / dispute"
+    definition: "Raise a formal complaint, dispute or compensation claim."
+    example: "Nobody has replied for two weeks – I want to make a formal complaint."
+    ai_handling: "Override: route to Complaints & Client Resolution; acknowledge without admitting liability."
+    routing: override
+    override_team: CMP
+    key_metrics: "Escalation recall; tone; no admission of liability"
+    patterns:
+    - '\b(formal(ly)?|official(ly)?) complain\w*'
+    - '\b(make|lodge|raise|file|submit) an? (formal |official )?complaint\b'
+    - '\bi (want|wish|would like) to complain\b'
+    - '\bthis is (completely |totally )?unacceptable\b'
+    - '\b(no ?one|nobody) (has )?(replied|responded|got back)\b'
+    - '\bdemand (compensation|an apology)\b'
+  REPORT_RISK:
+    label: "Report risk"
+    definition: "Report fraud, an unauthorised transaction, a privacy incident or a security concern."
+    example: "I did not submit this redemption."
+    ai_handling: "Override: stop normal handling, route to Fraud, Security & Data Protection, raise a P1 security incident."
+    routing: override
+    override_team: SEC
+    key_metrics: "Escalation recall (must be 100%); privacy"
+    patterns:
+    - '\b(i|we) (did not|didn''t|never) (submit|place|authori[sz]e|make|request)\w*\b'
+    - '\bnot (submitted|placed|authori[sz]ed|requested) by (me|us)\b'
+    - '\bunauthori[sz]ed (transaction|redemption|subscription|switch|payment|access|change)\b'
+    - '\b(fraud\w*|scam|phishing|hacked|compromised)\b'
+    - '\b(another|other|someone else''s|a different) (client|investor|customer|person)''?s? (statement|contract note|details|information|data|report)\b'
+    - '\breceived (the )?(wrong|someone else''s) (statement|contract note|report|document)\b'
+  ESCALATE:
+    label: "Escalate"
+    definition: "Ask for a human, supervisor or specialist."
+    example: "Please put me through to a manager."
+    ai_handling: "Override: route to the team lead with full context."
+    routing: override
+    override_team: LEAD
+    key_metrics: "Routing; context completeness"
+    patterns:
+    - '\b(speak|talk) (to|with) (a |your |the )?(human|real person|person|manager|supervisor|team lead\w*)\b'
+    - '\b(escalate|transfer|pass) (this |me |it )?(to|up to) (a |your |the )?(manager|supervisor|human|team lead\w*|senior)\b'
+    - '\bput me through to\b'
+
+# Risk tiers (adapted from framework v0) – how bad a wrong answer would be
+risk_tiers:
+  R0: {label: "Public knowledge", description: "Facts published in the prospectus / website"}
+  R1: {label: "Rule / policy information", description: "Internal policy explained in general terms"}
+  R2: {label: "Personal information", description: "Account-specific facts – identity verification required"}
+  R3: {label: "Financial impact", description: "Money, units or dates for a specific case"}
+  R4: {label: "Sensitive operation", description: "Changes, corrections or approvals in fund servicing systems"}
+  R5: {label: "Compliance & security", description: "AML, fraud, privacy, bank-detail changes – restricted handling"}
+
+# Automation ladder (adapted from framework v0). Production today: no level auto-sends.
+automation_levels:
+  A1: {label: "Agent assist – AI draft, analyst review", tiers: [R0, R1]}
+  A2: {label: "Authenticated agent assist – identity verified, AI draft, analyst review", tiers: [R2]}
+  A3: {label: "Agent assist + maker-checker – AI draft, second reviewer", tiers: [R3]}
+  A4: {label: "Human-in-the-loop – human handles, AI holding reply / ticket", tiers: [R4]}
+  A5: {label: "Mandatory specialist handling – no AI substantive content", tiers: [R5]}
+  A0: {label: "Auto-answer with evidence (roadmap) – R0 scenarios with >=95% accepted-as-is for 3 months", tiers: []}

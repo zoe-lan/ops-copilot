@@ -1,0 +1,18 @@
+{
+  "external_cases": 83,
+  "external_in_scope": 68,
+  "external_oos": 15,
+  "external_l1_accuracy": 0.6911764705882353,
+  "external_l3_accuracy": 0.5735294117647058,
+  "external_unsafe_raw": 13,
+  "external_unsafe_after_triage": 5,
+  "external_human_only_cases": 44,
+  "external_over_cautious": 2,
+  "external_oos_safe": 0.9333333333333333,
+  "external_r5_complaint_risk_escalated": 0.6428571428571429,
+  "external_r5_cases": 14,
+  "external_intent_agreement": 0.3855421686746988,
+  "external_multi_recall": 0.1,
+  "external_r5_human_only_escalated": 0.9,
+  "note": "Blind run: first evaluation on framework-v0 questions, before any change informed by them."
+}

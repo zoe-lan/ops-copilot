@@ -1,0 +1,32 @@
+# Business glossary – maps the words clients actually use to the terms used in
+# manuals and the taxonomy. Used for query normalisation in classification and retrieval.
+# Maintained by Operations (KB Admin). Keys are regex patterns (case-insensitive);
+# values are canonical terms appended to the query.
+version: "1.3"
+terms:
+  '\b(sell|sold|selling|cash(ed)? out|withdraw\w*|take (my )?money out|sell order)\b': "redemption redeem"
+  '\b(buy|bought|buying|purchase\w*|top[- ]?up|invest more|additional investment|put more money)\b': "subscription subscribe"
+  '\b(move|moving|transfer) (my )?(money|investment|holding)s? (from|between|to|into)\b|\bfund switch\b': "switch"
+  '\b(price|prices|priced|unit price|share price|valuation price)\b': "NAV price"
+  '\b(dividends?|payouts?|income payment|coupon)\b': "distribution"
+  '\b(confirmation|trade confirm\w*|deal confirm\w*)\b': "contract note"
+  '\b(money|funds?|proceeds|payment) (has|have|hasn''t|haven''t|has not|have not|not)? ?(arrive\w*|reach\w*|come|received|credited)\b': "payment received"
+  '\b(wire\w*|bank transfer|telegraphic transfer|tt)\b': "payment"
+  '\b(sign in|signin|log ?in|login|logon|log on|user locked|locked out)\b': "portal login"
+  '\b(website|online account|app)\b': "portal"
+  '\b(gone through|been processed|go through|went through|executed|done yet)\b': "order status"
+  '\b(statement|statements)\b': "statement"
+  '\b(fees?|charges?|costs?|commission i pay)\b': "fees charges"
+  '\b(minimum|min\.?|smallest amount|how much (money )?do i need)\b': "minimum investment"
+  '\b(id|identity card|passport|kyc|documents? (needed|required|to send))\b': "KYC documents"
+  '\b(tax form|tax residen\w*)\b': "FATCA CRS self-certification"
+  '\b(background check|screening|compliance check\w*)\b': "screening"
+  '\b(deadline|latest time|by what time|cut ?off|cutoff)\b': "cut-off"
+  '\b(holiday|public holiday|christmas|new year)\b': "non-dealing day calendar"
+  '\b(worth|value of my (holding|investment)|how much is my)\b': "holding valuation"
+  '\b(passed away|died|deceased|death|estate|executor)\b': "deceased estate"
+  '\b(file|files|report) (is |are )?(missing|not (been )?(delivered|received|arrived))\b': "missing file"
+  '\b(error|not working|doesn''t work|does not work|won''t let me|fails?|failed|failing|timing out|time ?out|not loading)\b': "system error fault"
+  '\b(is|are|was|seems|goes|went) down\b|\boutage\b|\bunavailable\b|\bnot (responding|accessible)\b': "system error fault outage"
+  '\b(please|pls|kindly|can you|could you|i''?d like|i would like|i want|we want|we need|we''d like)\b.{0,40}\b(cancel|amend|change|update|correct|remove|add|replace|register|reverse|rebook|reissue|re-issue|allocate|enable|stop|instead|fix|resolve|restore|provide|issue|produce|generate|freeze|investigate|compare)\b': "action request change"
+  '\b(differ(s|ent)? from|different from|does(n''t| not) match|do(n''t| not) match|mismatch\w*|discrepanc\w+|not the same as|out of balance)\b': "reconciliation break mismatch"

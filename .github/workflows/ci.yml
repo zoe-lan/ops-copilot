@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-evaluate-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Rebuild governed datasets (validates the source files)
+        run: python scripts/build_datasets.py
+
+      - name: Generated data must match the committed version
+        run: git diff --exit-code -- data/taxonomy data/qa data/eval data/training
+
+      - name: Unit and workflow tests
+        run: pytest -q
+
+      - name: Offline evaluation (held-out, external benchmark, red team)
+        run: python scripts/run_eval.py
+
+      - name: Release gate
+        run: python scripts/check_release_gate.py
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval_results/

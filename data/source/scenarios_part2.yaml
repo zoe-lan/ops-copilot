@@ -1,0 +1,828 @@
+# =============================================================================
+# Operations Copilot – Scenario source of truth (Part 2: NV, CS, DR, SI)
+# Same schema as scenarios_part1.yaml. All content is FICTIONAL.
+# =============================================================================
+domains:
+- code: NV
+  name: NAV & Pricing
+  l2:
+  - code: NV1
+    name: Price Publication
+    scenarios:
+    - id: NV-01
+      name: When NAV is published
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §3
+      vol: H
+      q:
+      - [INV, "What time is the daily NAV published?"]
+      - [IFA, "When will today's price for the Global Equity Fund be available?"]
+      - [DIST, "Is the NAV published on T or T+1?"]
+      e: [INV, "When can I see the price for today's dealing?"]
+      a: "The NAV for each Dealing Day is calculated after the valuation point and published on the next Business Day (T+1) by 12:00 noon Singapore time. Prices are available on the Northwind website, the investor portal and through major financial data vendors."
+    - id: NV-02
+      name: Where to find daily prices
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §3
+      vol: M
+      q:
+      - [INV, "Where can I check the daily fund prices?"]
+      - [IFA, "Are Northwind prices available on Bloomberg?"]
+      e: [INV, "Is there a website where I can see historical prices for my fund?"]
+      a: "Daily NAVs and price history for all share classes are published on the Northwind website (www.northwind-funds.example) and on the investor portal. Prices are also distributed to major financial data vendors. Distributors receive prices in the daily price file."
+    - id: NV-03
+      name: NAV for a specific date
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: FA
+      snapshot: NAV
+      kb: KB-SVC-05 §3
+      vol: H
+      q:
+      - [INV, "What was the NAV of the Multi-Asset Income Fund A USD MDis on 30 June?"]
+      - [IFA, "Can you give me the price of the Asia Pacific Bond Fund for last Friday?"]
+      - [DIST, "Please confirm the official NAV for LUNWGE00A001 as of month end."]
+      e: [IFA, "What was the official price of the Global Equity Fund I class at the end of last month?"]
+      a: "The official NAV per share of {fund_class} for {nav_date} is {nav_per_share} (publication status: {publication_status}). Historical prices are also available on the Northwind website and investor portal."
+    - id: NV-04
+      name: Price not yet published or delayed
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: FA
+      snapshot: NAV
+      kb: KB-SVC-05 §4
+      vol: M
+      q:
+      - [DIST, "Today's NAV for the Asia Pacific Bond Fund is not in the price file yet. Is it delayed?"]
+      - [INV, "Why can't I find yesterday's price on the website?"]
+      e: [IFA, "It's past noon and the fund price still isn't out. What's happening?"]
+      a: "Our records show that the NAV of {fund_class} for {nav_date} currently has the publication status {publication_status}. Prices are normally published by 12:00 noon Singapore time on T+1; when publication is delayed, a notice is posted on the investor portal and the price is released as soon as it has been validated. Orders are dealt at the NAV once published and are not affected by the delay."
+  - code: NV2
+    name: Pricing Methodology
+    scenarios:
+    - id: NV-05
+      name: How NAV is calculated
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §2
+      vol: L
+      q:
+      - [INV, "How is the NAV of my fund calculated?"]
+      - [IFA, "What is included in the NAV per share calculation?"]
+      e: [INV, "Can you explain what the net asset value of a fund means?"]
+      a: "The NAV per share is the value of a share class's assets (investments at market value plus cash and income receivable), less its liabilities (including accrued fees and expenses), divided by the number of shares in issue for that class. It is calculated by the fund accountant as at the valuation point on each Dealing Day and reviewed before publication."
+    - id: NV-06
+      name: Swing pricing explanation
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §5
+      vol: L
+      q:
+      - [INV, "What is swing pricing?"]
+      - [IFA, "Why do Northwind funds use swing pricing?"]
+      e: [INV, "Can you explain in simple terms why the price can swing?"]
+      a: "Swing pricing protects existing investors from the trading costs caused by large inflows or outflows. When net dealing on a day exceeds a threshold (2% of NAV for Northwind funds), the NAV is adjusted by a swing factor, normally up to 1.5%, so that the investors who are dealing bear those costs rather than those who remain invested. The USD Money Market Fund does not apply swing pricing."
+    - id: NV-07
+      name: Fair value pricing explanation
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §6
+      vol: L
+      q:
+      - [IFA, "What is fair value pricing and when is it applied?"]
+      - [DIST, "Why was a fair value adjustment applied to the Asia equity fund yesterday?"]
+      e: [IFA, "Under what circumstances do you use fair value prices instead of market prices?"]
+      a: "Fair value pricing is applied when market prices are unavailable or are not considered to reflect an asset's value at the valuation point, for example when a market is closed or following a significant event after the market close. Fair values are determined by the Management Company's Pricing Committee under its valuation policy, with oversight by the Depositary."
+    - id: NV-08
+      name: Single pricing versus bid/offer
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §7
+      vol: L
+      q:
+      - [INV, "Is there a separate buy and sell price for my fund?"]
+      - [IFA, "Are Northwind funds single-priced or dual-priced?"]
+      e: [INV, "Why is there only one price shown and not a bid and offer price?"]
+      a: "Northwind funds are single-priced: subscriptions and redemptions on a Dealing Day are dealt at the same NAV per share (adjusted by any swing factor). Any initial charge or switching fee is deducted separately and shown on the contract note, rather than built into a separate offer price."
+    - id: NV-09
+      name: Why NAV differs between share classes
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §8
+      vol: L
+      q:
+      - [INV, "Why is the A class price lower than the I class price of the same fund?"]
+      - [IFA, "Why do the SGD hedged and USD classes have different performance?"]
+      e: [INV, "Same fund, different share classes, different prices. Why?"]
+      a: "Share classes of the same fund invest in the same portfolio but can have different NAVs because of different launch dates and initial prices, different fee levels (for example Class A carries a higher management fee than Class I), distribution versus accumulation policies, and currency hedging for hedged classes."
+  - code: NV3
+    name: Pricing Errors
+    scenarios:
+    - id: NV-10
+      name: Suspected NAV error report
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: FA
+      kb: KB-SVC-05 §9
+      vol: L
+      q:
+      - [DIST, "We think the NAV published for the bond fund yesterday is wrong. The move looks too large."]
+      - [IFA, "The fund price dropped 4% while the index was flat. Is there a pricing error?"]
+      e: [DIST, "Please check yesterday's NAV for the Multi-Asset fund, it doesn't match our estimate."]
+    - id: NV-11
+      name: NAV error compensation policy
+      boundary: AI_KB
+      risk: Medium
+      team: FA
+      kb: KB-SVC-05 §10
+      vol: L
+      q:
+      - [IFA, "If there is a NAV error, will investors be compensated?"]
+      - [DIST, "What are the materiality thresholds for NAV errors?"]
+      e: [INV, "What happens if the fund price was calculated incorrectly when I traded?"]
+      a: "A NAV error is treated as material when it equals or exceeds the tolerance threshold for the fund type: 1.00% for equity funds, 0.50% for multi-asset and bond funds, and 0.25% for money market funds. For material errors, the fund and affected investors are compensated for losses, subject to a de minimis of USD 25 per investor. Errors below the threshold are corrected going forward without compensation."
+    - id: NV-12
+      name: Compensation payment status after pricing error
+      boundary: AI_SNAPSHOT
+      risk: High
+      team: FA
+      snapshot: PAYMENT
+      kb: KB-SVC-05 §10
+      vol: L
+      q:
+      - [INV, "I was told I would be compensated for the pricing error. When will I be paid?"]
+      - [DIST, "Has the compensation for the NAV error on our clients' trades been paid?"]
+      e: [IFA, "What's the status of the compensation payment for the bond fund pricing error?"]
+      a: "Our records show that compensation payment {payment_ref} of {currency} {amount} has the status {payment_status}, with value date {value_date}. Compensation for material pricing errors is targeted within 20 Business Days after the correction is approved and is paid to the registered bank account."
+    - id: NV-13
+      name: Restated NAV notification
+      boundary: AI_SNAPSHOT
+      risk: High
+      team: FA
+      snapshot: NAV
+      kb: KB-SVC-05 §11
+      vol: L
+      q:
+      - [DIST, "We received a restated NAV. What is the corrected price?"]
+      - [IFA, "Why was the price for last Tuesday changed after publication?"]
+      e: [DIST, "Can you confirm the restated NAV and whether our trades will be reprocessed?"]
+      a: "Our records show that the NAV of {fund_class} for {nav_date} has been restated to {nav_per_share} (status: {publication_status}). Where a restatement follows a material error, affected transactions are reprocessed at the corrected NAV and revised contract notes are issued; the restatement notice sets out the details."
+  - code: NV4
+    name: Valuations & Performance
+    scenarios:
+    - id: NV-14
+      name: Holding valuation query
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: FA
+      snapshot: HOLDING
+      kb: KB-SVC-05 §12
+      vol: M
+      q:
+      - [INV, "What is the current value of my holding?"]
+      - [IFA, "Can you confirm my client's holding value as of month end?"]
+      e: [INV, "How much is my investment worth today?"]
+      a: "Our records show that account {account_ref} holds {units_held} shares of {fund_class}. Valued at the NAV of {nav_per_share} for {nav_date}, the holding is worth {valuation}. Valuations change daily with the NAV; your latest valuation is also available on the investor portal."
+    - id: NV-15
+      name: Factsheet or performance data request
+      boundary: AI_KB
+      risk: Low
+      team: FA
+      kb: KB-SVC-05 §12
+      vol: M
+      q:
+      - [IFA, "Where can I find the latest factsheet for the Multi-Asset Income Fund?"]
+      - [INV, "How has my fund performed this year?"]
+      e: [IFA, "Can you send me the performance figures of the bond fund for the last 3 years?"]
+      a: "Monthly factsheets with performance data for each fund are published on the Northwind website within 10 Business Days after month end, together with the Prospectus, KIIDs and annual reports. Past performance is not a reliable indicator of future results."
+    - id: NV-16
+      name: Investment advice request (standard decline)
+      boundary: AI_KB
+      risk: High
+      team: FA
+      kb: KB-SVC-05 §13
+      vol: M
+      q:
+      - [INV, "The fund has dropped a lot. Should I sell now or wait?"]
+      - [INV, "Which Northwind fund would you recommend for better returns?"]
+      e: [INV, "Do you think I should switch into the bond fund given the market?"]
+      a: "As the fund servicing provider, we administer your account and process your instructions, but we are not permitted to provide investment advice or recommendations, including on whether to buy, sell or switch. Please speak to your financial adviser or distributor, who can consider your objectives and circumstances. Fund documents, including the Prospectus, KIID and latest factsheet, are available on the Northwind website."
+
+- code: CS
+  name: Cash Settlement & Reconciliation
+  l2:
+  - code: CS1
+    name: Subscription Monies
+    scenarios:
+    - id: CS-01
+      name: Payment instructions for subscriptions
+      boundary: AI_KB
+      risk: High
+      team: CASH
+      kb: KB-SVC-06 §2
+      vol: H
+      q:
+      - [INV, "Which bank account should I pay my subscription into?"]
+      - [IFA, "Can you send the payment instructions for USD subscriptions?"]
+      - [DIST, "Have the fund's SGD collection account details changed?"]
+      e: [INV, "Where do I send the money for my investment?"]
+      a: "Subscription monies should be paid by telegraphic transfer to the fund collection account set out in the official Northwind Standard Settlement Instructions (SSI) document, which is available on the investor portal and from your distributor. Please quote your account number and order reference on the payment. For your security, the fund servicing team never changes its bank details by email; if you receive a message claiming that our bank details have changed, do not make payment and contact us through the official channels."
+    - id: CS-02
+      name: Settlement deadline for subscription monies
+      boundary: AI_KB
+      risk: Medium
+      team: CASH
+      kb: KB-SVC-06 §3
+      vol: M
+      q:
+      - [IFA, "By when must subscription money reach the fund account?"]
+      - [DIST, "What is the settlement cycle for the Money Market Fund?"]
+      e: [INV, "How many days do I have to pay after placing my subscription?"]
+      a: "Cleared subscription monies must be received in the fund collection account by the settlement date: three Business Days after the Dealing Day (T+3) for all funds except the USD Money Market Fund, which settles on T+1. Payments should be made in the share class currency unless an FX request has been agreed."
+    - id: CS-03
+      name: Payment received confirmation
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: CASH
+      snapshot: PAYMENT
+      kb: KB-SVC-06 §4
+      vol: H
+      q:
+      - [INV, "Can you confirm you have received my subscription payment?"]
+      - [IFA, "My client wired USD 20,000 yesterday. Has it arrived?"]
+      - [DIST, "Please confirm receipt of our bulk settlement payment for today's trades."]
+      e: [INV, "Did my bank transfer for the investment reach you?"]
+      a: "Our records show that payment {payment_ref} of {currency} {amount} has the status {payment_status}, with value date {value_date}. Payments are matched to orders using the account number and order reference quoted on the remittance."
+    - id: CS-04
+      name: Unallocated or unmatched incoming payment
+      boundary: HUMAN_OPS
+      risk: High
+      team: CASH
+      kb: KB-SVC-06 §4
+      vol: M
+      q:
+      - [DIST, "We sent a payment without the order reference. Can you allocate it to the right trade?"]
+      - [INV, "I forgot to include my account number on the transfer. Can you match it?"]
+      e: [IFA, "My client's payment arrived but the order still shows unsettled. Please allocate the funds."]
+    - id: CS-05
+      name: Late settlement interest or cost
+      boundary: AI_KB
+      risk: Medium
+      team: CASH
+      kb: KB-SVC-06 §5
+      vol: L
+      q:
+      - [DIST, "What happens if subscription money arrives after the settlement date?"]
+      - [IFA, "Will my client be charged interest for late payment?"]
+      e: [DIST, "We are going to settle two days late. Will there be any charges?"]
+      a: "If cleared monies are not received by the settlement date, the fund servicing team may charge interest at the prevailing overdraft rate for the period of the delay. If monies are not received within two Business Days after the settlement date, the order may be cancelled and the investor or distributor will be liable for any resulting loss to the fund, including any fall in the share price."
+  - code: CS2
+    name: Redemption Proceeds
+    scenarios:
+    - id: CS-06
+      name: Redemption proceeds payment date
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: CASH
+      snapshot: PAYMENT
+      kb: KB-SVC-06 §6
+      vol: H
+      q:
+      - [INV, "When will I receive my redemption money?"]
+      - [IFA, "What is the expected payment date for my client's redemption proceeds?"]
+      - [DIST, "Please confirm the value date for the redemption proceeds on order R-2291."]
+      e: [INV, "On which day will my redemption proceeds be paid to my bank?"]
+      a: "Our records show that redemption payment {payment_ref} of {currency} {amount} has the status {payment_status}, with value date {value_date}. Redemption proceeds are normally paid on T+3 (T+1 for the USD Money Market Fund), once all required documents have been received, to the bank account registered in the investor's name. Receipt may take an additional day depending on the receiving bank."
+    - id: CS-07
+      name: Redemption proceeds not received
+      boundary: AI_SNAPSHOT
+      risk: High
+      team: CASH
+      snapshot: PAYMENT
+      kb: KB-SVC-06 §6
+      vol: H
+      q:
+      - [INV, "My redemption was supposed to be paid two days ago but I haven't received anything."]
+      - [IFA, "My client still hasn't received her redemption proceeds. Can you check?"]
+      - [DIST, "Proceeds for yesterday's redemption haven't arrived in our account."]
+      e: [INV, "Where is my money? The redemption proceeds are not in my account."]
+      a: "Our records show that payment {payment_ref} of {currency} {amount} was released with value date {value_date} and currently has the status {payment_status} (bank reference {bank_ref}). Funds can take up to one additional Business Day to be credited by the receiving bank, particularly for cross-border payments. If the funds are not received after that, please let us know and we will trace the payment with our paying bank."
+    - id: CS-08
+      name: Payment returned by beneficiary bank
+      boundary: HUMAN_OPS
+      risk: High
+      team: CASH
+      kb: KB-SVC-06 §7
+      vol: L
+      q:
+      - [INV, "My bank says the payment was returned. What happens now?"]
+      - [IFA, "The redemption payment bounced because the account was closed. Please reissue."]
+      e: [INV, "The redemption transfer was rejected by my bank. Please send it again."]
+    - id: CS-09
+      name: Payment currency and FX for proceeds
+      boundary: AI_KB
+      risk: Low
+      team: CASH
+      kb: KB-SVC-06 §8
+      vol: L
+      q:
+      - [INV, "Can I receive my USD redemption in SGD?"]
+      - [IFA, "Do you offer FX conversion on subscriptions?"]
+      e: [INV, "My bank account is in SGD but the fund is in USD. Can you convert the payment?"]
+      a: "Subscriptions and redemptions are settled in the currency of the share class. On request, the fund servicing team can arrange currency conversion between USD, SGD and EUR through the Depositary at the prevailing rate on the Dealing Day; the cost of conversion is borne by the investor. The FX request must be included in the dealing instruction."
+    - id: CS-10
+      name: Bank charges deducted from proceeds
+      boundary: AI_KB
+      risk: Low
+      team: CASH
+      kb: KB-SVC-06 §8
+      vol: M
+      q:
+      - [INV, "Why did I receive less than the redemption amount on my contract note?"]
+      - [IFA, "Who pays the bank charges on redemption payments?"]
+      e: [INV, "There is a small difference between my redemption amount and what arrived in my bank. Why?"]
+      a: "The fund servicing team does not deduct its own charges from redemption proceeds. However, intermediary (correspondent) banks and your receiving bank may deduct their own charges, particularly for cross-border or foreign-currency payments, which can result in a smaller amount being credited. Your bank can confirm any charges it applied."
+  - code: CS3
+    name: Reconciliation
+    scenarios:
+    - id: CS-11
+      name: Distributor position reconciliation break
+      boundary: HUMAN_OPS
+      risk: High
+      team: REC
+      kb: KB-SVC-06 §9
+      vol: M
+      q:
+      - [DIST, "Our month-end position for the bond fund differs from your holdings file by 1,250 units."]
+      - [DIST, "We have a reconciliation break on our nominee account. Please investigate."]
+      e: [DIST, "Our books don't agree with your daily holdings file. Can you look into it?"]
+    - id: CS-12
+      name: Holdings mismatch between distributor and register
+      boundary: HUMAN_OPS
+      risk: High
+      team: REC
+      kb: KB-SVC-06 §9
+      vol: L
+      q:
+      - [DIST, "A client account shows in our system but not in your register."]
+      - [IFA, "My client's statement shows fewer units than my platform."]
+      e: [DIST, "There's a difference in units between our client records and your register."]
+    - id: CS-13
+      name: Statement versus payment record discrepancy
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: REC
+      snapshot: PAYMENT
+      kb: KB-SVC-06 §6
+      vol: L
+      q:
+      - [INV, "My statement shows a redemption but I can't match it to a payment in my bank account."]
+      - [IFA, "The amount on the statement doesn't match the payment my client received."]
+      e: [INV, "The redemption on my statement and the money I received don't match. Why?"]
+      a: "Our records show payment {payment_ref} of {currency} {amount} with value date {value_date} and status {payment_status}. Differences between the statement amount and the amount credited are usually due to receiving or intermediary bank charges, currency conversion, or a payment value date falling after the statement date. If the difference cannot be explained by these factors, we will investigate further."
+    - id: CS-14
+      name: Daily reconciliation file explanation
+      boundary: AI_KB
+      risk: Low
+      team: REC
+      kb: KB-SVC-06 §9
+      vol: L
+      q:
+      - [DIST, "What does the 'pending settlement' field mean in your daily transaction file?"]
+      - [DIST, "When are the daily holdings files delivered?"]
+      e: [DIST, "What time do you send the daily reconciliation files and what format are they in?"]
+      a: "Daily holdings and transaction files are delivered to each distributor's SFTP folder by 08:00 Singapore time on T+1 in CSV format, as defined in the Distributor File Specification v2.1. Transactions dealt but not yet settled appear with the status 'pending settlement'. Breaks identified by distributors are investigated by the Reconciliation team within 2 Business Days."
+  - code: CS4
+    name: Commissions & Fees
+    scenarios:
+    - id: CS-15
+      name: Trailer commission payment date
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: CASH
+      snapshot: COMMISSION
+      kb: KB-SVC-06 §10
+      vol: M
+      q:
+      - [DIST, "When will our Q2 trailer fees be paid?"]
+      - [IFA, "Has the trail commission for last quarter been paid?"]
+      e: [DIST, "We haven't received this quarter's trailer fee payment. When is it due?"]
+      a: "Our records show that the trailer commission for {period} of {currency} {amount} has the status {status}, with payment date {payment_date}. Trailer fees are calculated monthly on average daily holdings and paid quarterly within 30 calendar days after quarter end, together with a commission statement."
+    - id: CS-16
+      name: Commission statement calculation query
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: CASH
+      snapshot: COMMISSION
+      kb: KB-SVC-06 §10
+      vol: L
+      q:
+      - [DIST, "How was the trailer fee on our latest commission statement calculated?"]
+      - [IFA, "The commission amount looks lower than expected. Can you explain the calculation?"]
+      e: [DIST, "Can you explain the trailer fee amount on our Q3 statement?"]
+      a: "Our records show trailer commission of {currency} {amount} for {period} (status: {status}). Trailer fees accrue daily on the average holdings of your clients in each eligible share class at the contractual rate, are calculated monthly and paid quarterly. Changes in holdings, NAV movements and redemptions during the period all affect the amount. A detailed breakdown by fund and class is available on request."
+    - id: CS-17
+      name: Rebate or commission dispute
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: RM
+      kb: KB-OPS-02 §3
+      vol: L
+      q:
+      - [DIST, "Your trailer fee calculation is wrong; we are owed more under our agreement."]
+      - [DIST, "We dispute the rebate rate applied last quarter."]
+      e: [DIST, "The commission paid doesn't reflect the rate in our distribution agreement. We want this corrected."]
+
+- code: DR
+  name: Distributions & Reporting
+  l2:
+  - code: DR1
+    name: Dividends & Distributions
+    scenarios:
+    - id: DR-01
+      name: Distribution policy and frequency
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §2
+      vol: M
+      q:
+      - [INV, "How often does the Multi-Asset Income Fund pay dividends?"]
+      - [IFA, "Which Northwind share classes are distributing?"]
+      e: [INV, "Does my bond fund pay out income, and how often?"]
+      a: "Distributing share classes are identified by 'Dis' in the class name. The Global Multi-Asset Income Fund MDis classes distribute monthly and the Asia Pacific Bond Fund QDis classes distribute quarterly. 'Acc' classes accumulate income into the share price and do not pay distributions. Distributions are not guaranteed, and for the Multi-Asset Income Fund may be paid partly out of capital."
+    - id: DR-02
+      name: Ex-date, record date and pay date
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §3
+      vol: M
+      q:
+      - [INV, "What is the difference between the ex-date and the pay date?"]
+      - [IFA, "When is the next ex-dividend date for the bond fund?"]
+      e: [INV, "If I buy units the day before the ex-date, will I get the distribution?"]
+      a: "The record date is the Business Day before the ex-date; investors registered on the record date are entitled to the distribution. On the ex-date the NAV falls by the distribution amount. Ex-dates are the first Business Day of each month for monthly classes and the first Business Day of January, April, July and October for quarterly classes. Payment is made within 7 Business Days after the ex-date."
+    - id: DR-03
+      name: Distribution amount for a period
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: RPT
+      snapshot: DISTRIBUTION
+      kb: KB-SVC-07 §3
+      vol: H
+      q:
+      - [INV, "How much was the dividend per unit for the Multi-Asset Income Fund this month?"]
+      - [IFA, "Can you confirm the Q3 distribution rate for the Asia Pacific Bond Fund A USD QDis?"]
+      - [DIST, "Please send us the distribution rate per share for the September ex-date."]
+      e: [INV, "What dividend rate was declared for my fund last month?"]
+      a: "Our records show that {fund_class} declared a distribution of {rate_per_unit} per share, with ex-date {ex_date} and pay date {pay_date}. Distribution rates are also published on the Northwind website on the ex-date."
+    - id: DR-04
+      name: Distribution not received
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: RPT
+      snapshot: DISTRIBUTION
+      kb: KB-SVC-07 §5
+      vol: H
+      q:
+      - [INV, "I didn't receive my monthly dividend payment."]
+      - [IFA, "My client's quarterly distribution hasn't been paid. Can you check?"]
+      - [DIST, "Distribution proceeds for our clients have not been credited yet."]
+      e: [INV, "The dividend was supposed to come last week but I don't see it. What happened?"]
+      a: "Our records show that the distribution on {fund_class} with ex-date {ex_date} and pay date {pay_date} was processed under the option '{distribution_option}', with payment status {payment_status}. Where the reinvestment option applies, or the payout amount is below USD 50 (or currency equivalent), the distribution is reinvested in additional shares rather than paid in cash."
+    - id: DR-05
+      name: Change distribution option
+      boundary: HUMAN_OPS
+      risk: Medium
+      team: RPT
+      kb: KB-SVC-07 §4
+      vol: L
+      q:
+      - [INV, "Please change my dividend option from reinvest to pay out."]
+      - [IFA, "My client wants distributions paid in cash from now on."]
+      e: [INV, "I'd like my dividends paid to my bank account instead of reinvested."]
+    - id: DR-06
+      name: Reinvestment price and units
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §4
+      vol: L
+      q:
+      - [INV, "At what price are my dividends reinvested?"]
+      - [IFA, "Is there a sales charge on reinvested distributions?"]
+      e: [INV, "How are the new units from my reinvested dividend priced?"]
+      a: "Reinvested distributions are used to buy additional shares of the same class at the NAV on the ex-date. No initial charge is applied to reinvested distributions. The additional shares are shown on your next statement and on the distribution confirmation."
+  - code: DR2
+    name: Investor Statements
+    scenarios:
+    - id: DR-07
+      name: Periodic statement schedule
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §6
+      vol: H
+      q:
+      - [INV, "How often will I receive a statement?"]
+      - [IFA, "When are quarterly statements sent out?"]
+      - [INV, "I haven't received my statement for last quarter yet. When is it issued?"]
+      e: [INV, "When should I expect my next account statement?"]
+      a: "Statements of holdings are issued quarterly, within 15 Business Days after each quarter end. Investors registered on the portal receive e-statements by default; paper statements are posted on request. A transaction confirmation (contract note) is also issued for each deal."
+    - id: DR-08
+      name: Duplicate or historical statement request
+      boundary: HUMAN_OPS
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §6
+      vol: M
+      q:
+      - [INV, "Can you send me copies of my statements for 2023?"]
+      - [IFA, "My client needs a duplicate statement for a visa application."]
+      e: [INV, "Please email me a copy of last year's year-end statement."]
+    - id: DR-09
+      name: Contract note field explanation
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §7
+      vol: L
+      q:
+      - [INV, "What do the fields on my contract note mean?"]
+      - [IFA, "What is the difference between gross and net amount on the contract note?"]
+      e: [INV, "Can you explain the trade date and settlement date on my confirmation?"]
+      a: "Each contract note shows the deal reference, fund and share class, trade (dealing) date, NAV date and price, number of shares, gross amount, any charges (such as an initial charge or switching fee) and the net amount, as well as the settlement date by which monies are due or proceeds will be paid. Please check each contract note on receipt and tell us of any discrepancy promptly."
+    - id: DR-10
+      name: Statement delivery preference change
+      boundary: HUMAN_OPS
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §6
+      vol: L
+      q:
+      - [INV, "Please stop sending paper statements; I only want e-statements."]
+      - [INV, "I'd like to receive my statements by post again."]
+      e: [INV, "Can you switch me to electronic statements only?"]
+  - code: DR3
+    name: Tax & Regulatory Reports
+    scenarios:
+    - id: DR-11
+      name: Tax voucher availability
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §8
+      vol: M
+      q:
+      - [INV, "When will I get my annual tax voucher?"]
+      - [IFA, "Do you issue tax certificates for distributions?"]
+      e: [INV, "I need a document showing the dividends I received last year for my taxes. When is it available?"]
+      a: "An annual consolidated tax voucher summarising distributions paid in the previous calendar year is issued to holders of distributing share classes by 28 February. It is available on the investor portal and posted to investors who receive paper statements. We cannot advise on how distributions should be treated for tax purposes."
+    - id: DR-12
+      name: Tax treatment interpretation
+      boundary: HUMAN_SPECIALIST
+      risk: High
+      team: TAX
+      kb: KB-OPS-01 §5
+      vol: L
+      q:
+      - [INV, "Are my distributions from the bond fund taxable in Singapore?"]
+      - [IFA, "Is withholding tax deducted on distributions paid to my Malaysian client?"]
+      e: [INV, "Do I have to pay tax on the dividends from my Northwind fund?"]
+    - id: DR-13
+      name: CRS and FATCA reporting content
+      boundary: AI_KB
+      risk: Medium
+      team: RPT
+      kb: KB-SVC-07 §9
+      vol: L
+      q:
+      - [INV, "Will my account details be reported to the tax authorities?"]
+      - [IFA, "What information does the fund servicing team report under CRS?"]
+      e: [INV, "Why does the fund report my information to the tax office?"]
+      a: "Under FATCA and the Common Reporting Standard, the fund is required to report information on accounts held by reportable persons to the Luxembourg tax authority each year, which may exchange it with the tax authorities of the investor's jurisdiction(s) of residence. Reported information includes name, address, tax identification number, jurisdiction of residence, the account balance at year end and gross distributions and redemption proceeds paid."
+    - id: DR-14
+      name: Annual and semi-annual reports
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §10
+      vol: L
+      q:
+      - [INV, "Where can I find the fund's annual report?"]
+      - [IFA, "When is the semi-annual report published?"]
+      e: [INV, "Can I get a copy of the latest audited financial statements of the fund?"]
+      a: "The audited annual report (financial year ending 31 December) is published within four months of the year end, and the unaudited semi-annual report (to 30 June) within two months of the period end. Both are available free of charge on the Northwind website and from the registered office."
+  - code: DR4
+    name: Distributor Reports
+    scenarios:
+    - id: DR-15
+      name: Distributor report schedule
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §11
+      vol: L
+      q:
+      - [DIST, "Which reports do distributors receive and how often?"]
+      - [DIST, "When is the monthly trailer fee statement issued?"]
+      e: [DIST, "Can you list the standard reports we get as a distributor?"]
+      a: "Distributors receive daily holdings, transaction and price files via SFTP by 08:00 Singapore time on T+1, monthly holdings statements by the 10th Business Day of the month, and quarterly commission statements with each trailer fee payment. Electronic confirmations are sent for each deal via the distributor's dealing channel."
+    - id: DR-16
+      name: Report file format and field definitions
+      boundary: AI_KB
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §11
+      vol: L
+      q:
+      - [DIST, "Where can we get the field definitions for the daily transaction file?"]
+      - [DIST, "Is the holdings file delimited by comma or pipe?"]
+      e: [DIST, "We need the technical specification for your distributor files."]
+      a: "All distributor files are CSV (comma-delimited, UTF-8, header row included), with fields defined in the Distributor File Specification v2.1, available from your Relationship Manager or on the distributor section of the portal. Changes to the specification are announced at least 30 calendar days in advance."
+    - id: DR-17
+      name: Custom report request
+      boundary: HUMAN_OPS
+      risk: Low
+      team: RPT
+      kb: KB-SVC-07 §11
+      vol: L
+      q:
+      - [DIST, "Can you produce a custom report of our clients' holdings by nationality?"]
+      - [DIST, "We need a one-off report of all switches in the last 12 months."]
+      e: [DIST, "Could you build a bespoke monthly report for our compliance team?"]
+
+- code: SI
+  name: System Issues
+  l2:
+  - code: SI1
+    name: Investor Portal
+    scenarios:
+    - id: SI-01
+      name: Portal login failure or account locked
+      boundary: IT_INCIDENT
+      risk: Medium
+      team: IT
+      kb: KB-SVC-08 §3
+      vol: H
+      q:
+      - [INV, "I can't log in to the investor portal. It says my account is locked."]
+      - [IFA, "The portal keeps rejecting my login even with the correct password."]
+      - [INV, "Login to the portal fails with an error message after entering the OTP."]
+      e: [INV, "Your website won't let me sign in, it says my user is locked."]
+    - id: SI-02
+      name: Password reset not working
+      boundary: IT_INCIDENT
+      risk: Medium
+      team: IT
+      kb: KB-SVC-08 §3
+      vol: H
+      q:
+      - [INV, "I clicked forgot password but never received the reset email."]
+      - [IFA, "The password reset link says it has expired every time I click it."]
+      - [INV, "The reset password page shows an error when I submit."]
+      e: [INV, "I've tried resetting my portal password three times and it doesn't work."]
+    - id: SI-03
+      name: Portal page error or timeout
+      boundary: IT_INCIDENT
+      risk: Medium
+      team: IT
+      kb: KB-SVC-08 §8
+      vol: M
+      q:
+      - [INV, "The portal shows an error 500 when I try to view my holdings."]
+      - [DIST, "The distributor portal is extremely slow and keeps timing out."]
+      e: [IFA, "The statements page on the portal is not loading at all."]
+    - id: SI-04
+      name: How to register for the investor portal
+      boundary: AI_KB
+      risk: Low
+      team: IT
+      kb: KB-SVC-08 §2
+      vol: M
+      q:
+      - [INV, "How do I register for online access to my account?"]
+      - [IFA, "Can my clients view their holdings online?"]
+      e: [INV, "How do I sign up for the investor portal?"]
+      a: "To register for the Northwind investor portal, select 'Register' on the portal login page and enter your account number, date of birth and the registration code from your welcome letter. You will then set a password and set up two-factor authentication using an authenticator app or SMS one-time password. If you no longer have your registration code, we can post you a new one to your registered address."
+  - code: SI2
+    name: Electronic Dealing & File Transfer
+    scenarios:
+    - id: SI-05
+      name: SWIFT or electronic order rejected
+      boundary: IT_INCIDENT
+      risk: High
+      team: IT
+      kb: KB-SVC-08 §6
+      vol: M
+      q:
+      - [DIST, "Our MT502 orders are being rejected with an unknown error code."]
+      - [DIST, "Calastone orders since this morning are not being acknowledged by your system."]
+      e: [DIST, "All our SWIFT orders today came back rejected. Please help urgently."]
+    - id: SI-06
+      name: SFTP file transmission failure
+      boundary: IT_INCIDENT
+      risk: High
+      team: IT
+      kb: KB-SVC-08 §7
+      vol: M
+      q:
+      - [DIST, "We cannot connect to your SFTP server since yesterday."]
+      - [DIST, "Our order file upload to your SFTP failed with a permission denied error."]
+      e: [DIST, "The SFTP connection keeps timing out when we try to send our dealing file."]
+    - id: SI-07
+      name: Missing daily file or report
+      boundary: IT_INCIDENT
+      risk: High
+      team: IT
+      kb: KB-SVC-08 §7
+      vol: M
+      q:
+      - [DIST, "We haven't received today's holdings file in our SFTP folder."]
+      - [DIST, "The daily price file was not delivered this morning."]
+      e: [DIST, "Today's transaction file is missing from our folder. Can you resend?"]
+    - id: SI-08
+      name: New electronic dealing connectivity setup
+      boundary: HUMAN_OPS
+      risk: Medium
+      team: IT
+      kb: KB-SVC-08 §6
+      vol: L
+      q:
+      - [DIST, "We want to set up SWIFT connectivity for dealing with the fund servicing team."]
+      - [DIST, "Can we start sending orders through Calastone? What is the setup process?"]
+      e: [DIST, "We'd like to move from fax to electronic dealing. Can you set that up?"]
+  - code: SI3
+    name: Data & Batch
+    scenarios:
+    - id: SI-09
+      name: Report shows incorrect or missing data
+      boundary: IT_INCIDENT
+      risk: High
+      team: IT
+      kb: KB-SVC-08 §8
+      vol: M
+      q:
+      - [DIST, "Today's holdings file is missing half of our accounts."]
+      - [INV, "The portal shows zero units in my account but I haven't sold anything."]
+      e: [DIST, "The transaction report we received has blank NAV values for every row."]
+    - id: SI-10
+      name: Batch delay affecting statements
+      boundary: IT_INCIDENT
+      risk: Medium
+      team: IT
+      kb: KB-SVC-08 §8
+      vol: L
+      q:
+      - [IFA, "Contract notes for yesterday's trades still haven't been generated."]
+      - [DIST, "The overnight batch seems delayed; we have no confirmations yet."]
+      e: [DIST, "Why are this morning's confirmations late? Is the batch running behind?"]
+    - id: SI-11
+      name: Duplicate system notifications
+      boundary: IT_INCIDENT
+      risk: Low
+      team: IT
+      kb: KB-SVC-08 §8
+      vol: L
+      q:
+      - [INV, "I received the same contract note email five times."]
+      - [IFA, "My client is getting repeated portal notification emails."]
+      e: [INV, "Your system keeps sending me duplicate emails."]
+  - code: SI4
+    name: Service Status
+    scenarios:
+    - id: SI-12
+      name: Planned maintenance window
+      boundary: AI_KB
+      risk: Low
+      team: IT
+      kb: KB-SVC-08 §4
+      vol: L
+      q:
+      - [INV, "When is the portal down for maintenance?"]
+      - [DIST, "Is there scheduled maintenance this weekend that affects electronic dealing?"]
+      e: [IFA, "Will the investor portal be available on Sunday morning?"]
+      a: "Planned maintenance on the investor portal takes place every Sunday between 00:00 and 06:00 Singapore time, when the portal may be unavailable. Additional maintenance is announced on the portal banner at least 5 Business Days in advance. Orders placed through other channels are not affected."
+    - id: SI-13
+      name: Known outage status enquiry
+      boundary: AI_SNAPSHOT
+      risk: Medium
+      team: IT
+      snapshot: INCIDENT
+      kb: KB-SVC-08 §9
+      vol: L
+      q:
+      - [DIST, "Is there a known outage on the portal right now? When will it be fixed?"]
+      - [INV, "Is the website down for everyone or just me?"]
+      e: [IFA, "We heard there's a system outage today. What's the latest update?"]
+      a: "We are aware of an issue affecting {service}, tracked under incident {incident_ref}, with current status {status}. Workaround: {workaround}. The next update is expected by {next_update}. We apologise for the inconvenience and will confirm once the service has been fully restored."

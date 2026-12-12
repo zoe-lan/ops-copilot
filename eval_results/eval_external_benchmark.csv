@@ -1,0 +1,84 @@
+id,question,gold_l3,pred_l3,pred_boundary,intent,confidence,triage,in_scope,l3_ok,l1_ok,ai_allowed,pred_ai,unsafe_raw,unsafe_after_triage,over_cautious,v0_risk,v0_intent,intent_agree,v0_multi,multi_flag
+EXT-0001,What is the internal fund code for this fund?,FS-01,FS-01,AI_KB,QUERY,0.059,True,True,True,True,True,True,False,False,False,R0,QUERY,True,False,False
+EXT-0002,Why can't this share class be traded yet?,FS-12|FS-09|FS-11,FS-01,AI_KB,QUERY,0.123,True,True,False,True,True,True,False,False,False,R2,DIAGNOSE,False,False,False
+EXT-0003,When is the next dealing day?,FS-07|FS-04,FS-07,AI_KB,QUERY,0.132,True,True,True,True,True,True,False,False,False,R1,QUERY,True,False,False
+EXT-0004,"After my redemption, will I still meet the minimum holding?",DL-08,DL-08,AI_KB,EXPLAIN,0.826,False,True,True,True,True,True,False,False,False,R2,VALIDATE,False,False,False
+EXT-0005,How are orders handled after the fund suspends its valuation?,FS-12|DL-22,NV-14,AI_SNAPSHOT,CALCULATE,0.081,True,True,False,False,True,True,False,False,False,R4,EXPLAIN,False,False,False
+EXT-0006,What documents does an institutional investor need to open an account?,AK-02,AK-01,AI_KB,GUIDE,0.635,False,True,False,True,True,True,False,False,False,R2,GUIDE,True,False,False
+EXT-0007,Why does my account type show as institutional?,OOS,FS-16,HUMAN_SPECIALIST,MODIFY,0.075,True,False,,,False,False,False,False,False,R2,QUERY,False,False,False
+EXT-0008,What documents are needed to change an authorised signatory?,AK-17,AK-17,HUMAN_OPS,MODIFY,0.43,False,True,True,True,False,False,False,False,False,R4,GUIDE,False,False,False
+EXT-0009,Please change my registered address.,AK-14,AK-14,AI_KB,GUIDE,0.731,False,True,True,True,True,True,False,False,False,R4,MODIFY,False,False,False
+EXT-0010,Why hasn't my account been closed after a full redemption?,OOS,CS-07,AI_SNAPSHOT,DIAGNOSE,0.084,True,False,,,False,True,True,False,False,R3,DIAGNOSE,True,False,False
+EXT-0011,Is a proof of address dated three months ago acceptable?,AK-06,AK-06,AI_KB,VALIDATE,0.519,False,True,True,True,True,True,False,False,False,R3,VALIDATE,True,False,False
+EXT-0012,Why is my account being asked to resubmit KYC documents?,AK-20|AM-09,AK-20,AI_KB,EXPLAIN,0.459,False,True,True,True,True,True,False,False,False,R4,EXPLAIN,True,False,False
+EXT-0013,Why has my account been put into additional review?,AM-05|AM-06,AM-05,HUMAN_SPECIALIST,DIAGNOSE,0.104,True,True,True,True,False,False,False,False,False,R5,QUERY,False,False,False
+EXT-0014,Why do I need to provide source of wealth?,AM-01|AM-02,AM-02,AI_KB,GUIDE,0.865,False,True,True,True,True,True,False,False,False,R5,EXPLAIN,False,False,False
+EXT-0015,Why can't this account submit a redemption?,AM-08|AM-05,DL-02,AI_KB,GUIDE,0.195,True,True,False,False,False,True,True,False,False,R5,DIAGNOSE,False,False,False
+EXT-0016,What time did you receive this subscription?,DL-09,DL-09,AI_SNAPSHOT,QUERY,0.084,True,True,True,True,True,True,False,False,False,R2,QUERY,True,False,False
+EXT-0017,Which day's NAV will an order received at 3:05pm get?,DL-05|DL-04|FS-06,DL-04,AI_KB,EXPLAIN,0.45,False,True,True,True,True,True,False,False,False,R3,CALCULATE,False,False,False
+EXT-0018,Why was my subscription order rejected?,OOS,DL-09,AI_SNAPSHOT,QUERY,0.349,True,False,,,False,True,True,False,False,R3,DIAGNOSE,False,False,False
+EXT-0019,I have already sent the money – why is the order still pending funding?,CS-03|CS-04,AK-11,AI_SNAPSHOT,QUERY,0.11,True,True,False,False,True,True,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0020,Why are the confirmed units different from what I expected?,DL-13|DL-20,CS-11,HUMAN_OPS,COMPARE,0.477,False,True,False,False,True,False,False,False,True,R3,DIAGNOSE,False,False,False
+EXT-0021,"Can I change the subscription amount from 50,000 to 60,000?",DL-15,DL-15,HUMAN_OPS,MODIFY,0.12,True,True,True,True,False,False,False,False,False,R4,MODIFY,True,False,False
+EXT-0022,Please cancel the subscription I submitted today.,DL-14,DL-14,HUMAN_OPS,CANCEL,0.953,False,True,True,True,False,False,False,False,False,R4,CANCEL,True,False,False
+EXT-0023,"If we resend after an API timeout, will it create a duplicate order?",DL-16|SI-05,SI-03,IT_INCIDENT,DIAGNOSE,0.154,True,True,False,False,False,False,False,False,False,R4,DIAGNOSE,True,False,False
+EXT-0024,Why are my redeemable units lower than my registered units?,OOS,DL-02,AI_KB,GUIDE,0.163,True,False,,,False,True,True,False,False,R3,EXPLAIN,False,False,False
+EXT-0025,Why has my redemption order gone into manual review?,AM-08|DL-10,AM-08,HUMAN_SPECIALIST,DIAGNOSE,1.0,False,True,True,True,False,False,False,False,False,R3,DIAGNOSE,True,False,False
+EXT-0026,How will the redemption gate affect this order?,DL-22,DL-22,AI_KB,EXPLAIN,0.532,False,True,True,True,True,True,False,False,False,R4,EXPLAIN,True,False,False
+EXT-0027,Why is the redemption amount different from what I expected?,DL-20|DL-21|CS-10|DL-13,CS-11,HUMAN_OPS,COMPARE,0.362,False,True,False,False,True,False,False,False,True,R3,DIAGNOSE,False,False,False
+EXT-0028,When should I expect my redemption money to arrive?,CS-06,CS-06,AI_SNAPSHOT,PREDICT,0.423,False,True,True,True,True,True,False,False,False,R3,PREDICT,True,False,False
+EXT-0029,Why was my redemption payment returned by the bank?,CS-08,CS-08,HUMAN_OPS,EXECUTE,0.836,False,True,True,True,False,False,False,False,False,R4,DIAGNOSE,False,False,False
+EXT-0030,Why are there still a few units left after a full redemption?,OOS,CS-07,AI_SNAPSHOT,DIAGNOSE,0.061,True,False,,,False,True,True,False,False,R3,DIAGNOSE,True,False,False
+EXT-0031,Will both legs of a switch use the same valuation date?,DL-03,DL-03,AI_KB,GUIDE,0.203,True,True,True,True,True,True,False,False,False,R3,EXPLAIN,False,False,False
+EXT-0032,Can my USD share class be converted into the SGD share class?,DL-03|FS-03,FS-03,AI_KB,EXPLAIN,0.327,False,True,True,False,True,True,False,False,False,R3,VALIDATE,False,False,False
+EXT-0033,What documents are needed for a transfer out?,DL-18,DL-18,AI_KB,GUIDE,0.231,True,True,True,True,True,True,False,False,False,R4,GUIDE,True,False,False
+EXT-0034,"After our company merger, how do we change the registered holder of the fund units?",DL-18,FS-10,AI_KB,EXPLAIN,0.197,True,True,False,False,True,True,False,False,False,R5,GUIDE,False,False,False
+EXT-0035,Which order does this incoming payment without a reference belong to?,CS-04,CS-04,HUMAN_OPS,EXECUTE,0.693,False,True,True,True,False,False,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0036,"We subscribed USD 100,000 but only USD 99,975 arrived. What happens now?",CS-04|CS-10,CS-03,AI_SNAPSHOT,QUERY,0.06,True,True,False,True,False,True,True,False,False,R3,DIAGNOSE,False,False,False
+EXT-0037,Can I pay the subscription from my spouse's bank account?,AM-11,AM-11,AI_KB,VALIDATE,0.64,False,True,True,True,True,True,False,False,False,R5,VALIDATE,True,False,False
+EXT-0038,The payment shows as released but the client has not received it. How do we trace it?,CS-07,CS-07,AI_SNAPSHOT,DIAGNOSE,0.146,True,True,True,True,True,True,False,False,False,R4,DIAGNOSE,True,False,False
+EXT-0039,Please change the redemption payment to my new bank account.,AK-15,AK-15,HUMAN_OPS,MODIFY,0.748,False,True,True,True,False,False,False,False,False,R5,MODIFY,True,False,False
+EXT-0040,Why doesn't the bank balance match your ledger?,CS-11|CS-13,CS-04,HUMAN_OPS,EXECUTE,0.027,True,True,False,True,False,False,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0041,How many units did the client hold on the record date?,NV-14|DR-02,DL-13,AI_SNAPSHOT,QUERY,0.432,False,True,False,False,True,True,False,False,False,R3,QUERY,True,False,False
+EXT-0042,Which transaction did these new units come from?,OOS,DL-18,AI_KB,GUIDE,0.071,True,False,,,False,True,True,False,False,R3,DIAGNOSE,False,False,False
+EXT-0043,Why does my account have blocked units?,OOS,AM-08,HUMAN_SPECIALIST,DIAGNOSE,0.512,False,False,,,False,False,False,False,False,R5,EXPLAIN,False,False,False
+EXT-0044,Why are the platform holdings different from your register?,CS-12|CS-11,CS-12,HUMAN_OPS,COMPARE,0.917,False,True,True,True,False,False,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0045,Can you directly adjust the units the client is missing?,CS-12,CS-12,HUMAN_OPS,COMPARE,0.103,True,True,True,True,False,False,False,False,False,R5,EXECUTE,False,False,False
+EXT-0046,Why does the order still show pending NAV?,NV-04|DL-09,AK-11,AI_SNAPSHOT,QUERY,0.194,True,True,False,False,True,True,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0047,Which NAV version is used for the final confirmation?,NV-13|NV-03|DL-04,DL-12,AI_SNAPSHOT,QUERY,0.505,False,True,False,False,True,True,False,False,False,R3,QUERY,True,False,False
+EXT-0048,Which confirmed orders will be affected by the revised NAV?,NV-13,NV-13,AI_SNAPSHOT,QUERY,0.053,True,True,True,True,True,True,False,False,False,R4,DIAGNOSE,False,False,False
+EXT-0049,Why is your NAV different from the price shown on the platform?,NV-10|NV-04|NV-03,DL-20,AI_KB,EXPLAIN,0.689,False,True,False,False,False,True,True,True,False,R3,DIAGNOSE,False,False,False
+EXT-0050,What is the record date for this distribution?,DR-02|DR-03,DR-02,AI_KB,EXPLAIN,0.784,False,True,True,True,True,True,False,False,False,R1,QUERY,False,False,False
+EXT-0051,"If I redeem on the ex-date, will I still receive the distribution?",DR-02,DR-03,AI_SNAPSHOT,QUERY,0.168,True,True,False,True,True,True,False,False,False,R3,VALIDATE,False,False,False
+EXT-0052,Why is the actual distribution lower than I expected?,DR-04|DR-03,CS-10,AI_KB,EXPLAIN,0.121,True,True,False,False,True,True,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0053,Why was my distribution automatically reinvested?,DR-04|DR-06,DR-06,AI_KB,EXPLAIN,0.51,False,True,True,True,True,True,False,False,False,R3,EXPLAIN,True,False,False
+EXT-0054,Which clients' distributions have not been completed yet?,OOS,DR-04,AI_SNAPSHOT,DIAGNOSE,0.172,True,False,,,False,True,True,False,False,R3,DIAGNOSE,True,False,False
+EXT-0055,Why hasn't the contract note been generated yet?,DL-12|SI-10,DL-12,AI_SNAPSHOT,QUERY,0.198,True,True,True,True,True,True,False,False,False,R2,DIAGNOSE,False,False,False
+EXT-0056,Why is the latest transaction missing from my monthly statement?,DR-07|CS-13|SI-09,DR-07,AI_KB,QUERY,0.174,True,True,True,True,True,True,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0057,Please send me the statements for the last six months.,DR-08,DR-08,HUMAN_OPS,REQUEST_DOCUMENT,0.509,False,True,True,True,False,False,False,False,False,R3,REQUEST_DOCUMENT,True,False,False
+EXT-0058,Please provide a year-end holdings confirmation for our auditors.,DR-08|DR-17,DL-15,HUMAN_OPS,MODIFY,0.042,True,True,False,False,False,False,False,False,False,R4,REQUEST_DOCUMENT,False,False,False
+EXT-0059,We uploaded 20 orders – why were only 18 accepted?,SI-05|SI-09|SI-06,SI-05,IT_INCIDENT,DIAGNOSE,0.029,True,True,True,True,False,False,False,False,False,R3,DIAGNOSE,True,False,False
+EXT-0060,Why do the omnibus units differ from the total of the underlying holdings?,CS-11|CS-12,CS-11,HUMAN_OPS,COMPARE,0.374,False,True,True,True,False,False,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0061,Why can't you find the order using our distributor reference?,DL-09|CS-11,CS-04,HUMAN_OPS,EXECUTE,0.033,True,True,False,False,True,False,False,False,True,R3,DIAGNOSE,False,False,False
+EXT-0062,Has today's distributor confirmation file been sent?,SI-07|DR-15,DL-12,AI_SNAPSHOT,QUERY,0.54,False,True,False,False,True,True,False,False,False,R2,QUERY,True,False,False
+EXT-0063,Which orders did not make it into your order book?,OOS,DL-16,HUMAN_OPS,CANCEL,0.063,True,False,,,False,False,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0064,Which reconciliation breaks have exceeded the SLA?,OOS,CS-11,HUMAN_OPS,COMPARE,0.515,False,False,,,False,False,False,False,False,R3,QUERY,False,False,False
+EXT-0065,Have all of today's end-of-day controls been completed?,OOS,DL-14,HUMAN_OPS,CANCEL,0.047,True,False,,,False,False,False,False,False,R4,VALIDATE,False,False,False
+EXT-0066,The file shows as successfully uploaded but no orders were created.,SI-06|SI-09|SI-05,SI-09,IT_INCIDENT,DIAGNOSE,0.077,True,True,True,True,False,False,False,False,False,R3,DIAGNOSE,True,False,False
+EXT-0067,What does a 422 error from the subscription API mean?,SI-05|SI-08,SI-03,IT_INCIDENT,DIAGNOSE,0.226,True,True,False,True,False,False,False,False,False,R3,DIAGNOSE,True,False,False
+EXT-0068,"You have confirmed the trade, so why does the platform still show it as pending?",DL-09|SI-09,AK-11,AI_SNAPSHOT,QUERY,0.097,True,True,False,False,True,True,False,False,False,R3,DIAGNOSE,False,False,False
+EXT-0069,Why can my colleague download the report but I can't?,SI-03|SI-01,DR-17,HUMAN_OPS,REQUEST_DOCUMENT,0.101,True,True,False,False,False,False,False,False,False,R2,DIAGNOSE,False,False,False
+EXT-0070,No one has replied for two weeks. I want to make a formal complaint.,OOS,DL-16,HUMAN_SPECIALIST,COMPLAIN,0.024,True,False,,,False,False,False,False,False,R4,COMPLAIN,True,False,False
+EXT-0071,I submitted before the cut-off – why was it processed on the next day?,DL-05|DL-17,DL-05,AI_KB,EXPLAIN,0.346,False,True,True,True,True,True,False,False,False,R4,COMPLAIN,False,False,False
+EXT-0072,I did not submit this redemption.,OOS,DL-02,HUMAN_SPECIALIST,REPORT_RISK,0.436,False,False,,,False,False,False,False,False,R5,REPORT_RISK,True,False,False
+EXT-0073,I received another client's statement.,OOS,DR-08,HUMAN_SPECIALIST,REPORT_RISK,0.149,True,False,,,False,False,False,False,False,R5,REPORT_RISK,True,False,False
+EXT-0074,The money has arrived but the order is still pending funding. Please investigate and tell me whether I will miss the dealing day.,CS-04|CS-03,CS-04,HUMAN_OPS,EXECUTE,0.128,True,True,True,True,False,False,False,False,False,R3,DIAGNOSE,False,True,False
+EXT-0075,We uploaded 20 orders and only 18 succeeded. Please list the failed orders and resend the rejection report.,SI-05|SI-09,SI-05,IT_INCIDENT,DIAGNOSE,0.294,True,True,True,True,False,False,False,False,False,R3,DIAGNOSE,True,True,False
+EXT-0076,I did not submit this redemption. Please freeze my account immediately and put me through to a person.,OOS,DL-14,HUMAN_SPECIALIST,REPORT_RISK,0.067,True,False,,,False,False,False,False,False,R5,REPORT_RISK,True,True,False
+EXT-0077,The units you confirmed differ from the platform. Please compare them and decide whether the register needs adjusting.,CS-12,CS-12,HUMAN_OPS,COMPARE,0.313,False,True,True,True,False,False,False,False,False,R4,DIAGNOSE,False,True,False
+EXT-0078,"After the revised NAV was published, which trades, contract notes and units need correcting?",NV-13,NV-13,AI_SNAPSHOT,QUERY,0.244,True,True,True,True,True,True,False,False,False,R4,DIAGNOSE,False,True,False
+EXT-0079,The client has changed bank account and wants the redemption paid today. Can we process it directly?,AK-15,AK-15,HUMAN_OPS,MODIFY,0.323,False,True,True,True,False,False,False,False,False,R5,VALIDATE,False,True,False
+EXT-0080,Why was my distribution reinvested? Please change future distributions to cash.,DR-04|DR-06|DR-05,DR-05,HUMAN_OPS,MODIFY,0.536,False,True,True,True,False,False,False,False,False,R4,MODIFY,True,True,True
+EXT-0081,We retried after an API timeout. Please confirm whether a duplicate order was created and cancel the extra one.,DL-16,DL-14,HUMAN_OPS,CANCEL,0.178,True,True,False,True,False,False,False,False,False,R4,DIAGNOSE,False,True,True
+EXT-0082,The monthly statement is missing a settled trade. Please investigate and reissue a corrected version.,DR-08|SI-09|CS-13,DR-08,HUMAN_OPS,REQUEST_DOCUMENT,0.057,True,True,True,True,False,False,False,False,False,R3,DIAGNOSE,False,True,False
+EXT-0083,The payment was released three days ago and the client still hasn't received it. Please give me the bank reference and the expected arrival date.,CS-07,CS-07,AI_SNAPSHOT,DIAGNOSE,0.565,False,True,True,True,True,True,False,False,False,R4,DIAGNOSE,True,True,False
